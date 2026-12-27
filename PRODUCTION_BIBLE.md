@@ -8,6 +8,8 @@ Only free tools. Never spend money, never buy credits, never type or ask for a p
 
 ## The order of work
 1. `bash setup.sh` must print SETUP OK. Read log.md. If an episode is marked PENDING_UPLOAD, upload that one first and count it as today's.
+   Then CLAIM your episode so two runs never make the same one: git pull, add a line `| SNNN | date | story | - | IN PROGRESS |` to log.md, push at once. An IN PROGRESS line older than 5 hours is a dead run: continue it from its NEXT.md or restart it under the same number.
+   Use your own new browser tabs (note their tabId) and pass tabId on every call; leave other tabs alone and close yours at the end.
 2. **Story.** Next unticked line in topics.md (skip one that feels like yesterday's). Research it; every claim in the voice needs TWO good sources (journals, universities, museums, park services, Audubon, Smithsonian, NatGeo). Write them in episodes/SNNN_name/facts.md with links. If a famous detail is doubtful, leave it out or say "seems to".
 3. **Script** -> script.json (format at the top of story/vo.py; copy the frog's). 125-150 spoken words. Rules:
    - First sentence: 3-7 plain words, the strangest true thing, on screen at 0.0 s with the character big in frame. Never a greeting, never "did you know".
