@@ -1,0 +1,192 @@
+{
+"title": "The Frog That Dies Every Winter",
+"voice": "af_heart",
+"speed": 0.98,
+"start": 0.12,
+"lines": [
+{
+"id": "dead",
+"say": "This frog is dead.",
+"gap": 0.45,
+"speed": 0.92
+},
+{
+"id": "heart0",
+"say": "His heart stopped months ago.",
+"gap": 0.3
+},
+{
+"id": "ice0",
+"say": "He isn't breathing. And most of him... is ice.",
+"cap": [
+"He isn't breathing.",
+"And most of him…|is ice."
+],
+"gap": 0.6
+},
+{
+"id": "minute",
+"say": "Give him a minute.",
+"gap": 0.75,
+"speed": 0.9
+},
+{
+"id": "oct",
+"say": "It's October in Alaska, and everyone has a plan.",
+"cap": [
+"It's October in Alaska,",
+"and everyone has a plan."
+],
+"gap": 0.3
+},
+{
+"id": "geese",
+"say": "The geese fly south.",
+"gap": 0.3
+},
+{
+"id": "bear",
+"say": "The bear gets fat, and goes to bed.",
+"cap": [
+"The bear gets fat,",
+"and goes to bed."
+],
+"gap": 0.35
+},
+{
+"id": "andfrog",
+"say": "And the frog?",
+"gap": 0.45
+},
+{
+"id": "leaf",
+"say": "The frog... hides under a leaf.",
+"cap": "The frog hides|under a leaf.",
+"gap": 0.65
+},
+{
+"id": "plan",
+"say": "That's it. That's the plan.",
+"gap": 0.55,
+"speed": 0.95
+},
+{
+"id": "finds",
+"say": "Then the ice finds him.",
+"gap": 0.3
+},
+{
+"id": "kill",
+"say": "And it should kill him. Ice cuts cells open, like knives.",
+"cap": [
+"And it should kill him.",
+"Ice cuts cells open,|like knives."
+],
+"gap": 0.4
+},
+{
+"id": "liver",
+"say": "But the second he feels it, his liver panics,",
+"cap": [
+"But the second he feels it,",
+"his liver panics."
+],
+"gap": 0.55
+},
+{
+"id": "sugar",
+"say": "and floods his whole body with sugar.",
+"cap": "And floods his whole body|with sugar.",
+"gap": 0.35
+},
+{
+"id": "syrup",
+"say": "His blood turns into syrup.",
+"gap": 0.3
+},
+{
+"id": "outside",
+"say": "So the ice can have the outside. But it can't get in.",
+"cap": [
+"So the ice can have|the outside.",
+"But it can't get in."
+],
+"gap": 0.5
+},
+{
+"id": "slow",
+"say": "Then his heart slows down.",
+"gap": 0.45,
+"speed": 0.92
+},
+{
+"id": "slower",
+"say": "And down.",
+"gap": 0.7,
+"speed": 0.85
+},
+{
+"id": "stop",
+"say": "And stops.",
+"gap": 1.0,
+"speed": 0.85
+},
+{
+"id": "seven",
+"say": "For seven months.",
+"gap": 0.35,
+"speed": 0.9
+},
+{
+"id": "nothing",
+"say": "No heartbeat. No breath. Nothing.",
+"cap": [
+"No heartbeat.",
+"No breath.",
+"Nothing."
+],
+"gap": 0.8,
+"speed": 0.88
+},
+{
+"id": "drop",
+"say": "And then, one warm day,",
+"gap": 0.35,
+"speed": 0.95,
+"cap": "And then,|one warm day,"
+},
+{
+"id": "melts",
+"say": "he melts. From the inside out.",
+"gap": 0.75,
+"speed": 0.95,
+"cap": [
+"he melts.",
+"From the inside out."
+]
+},
+{
+"id": "first",
+"say": "And the first thing he does, after coming back from the dead?",
+"cap": [
+"And the first thing he does,",
+"after coming back|from the dead?"
+],
+"gap": 0.4
+},
+{
+"id": "girl",
+"say": "He looks for a girlfriend.",
+"gap": 0.9
+},
+{
+"id": "again",
+"say": "And next winter? He'll do it all again.",
+"cap": [
+"And next winter?",
+"He'll do it all again."
+],
+"gap": 0.5
+}
+]
+}

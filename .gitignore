@@ -1,5 +1,11 @@
 models/
+node_modules/
 episodes/*/out/
 episodes/*/qa/
+episodes/*/art/
+story/*.pth
+story/*.onnx
+story/*.bin
+story/*.so
 __pycache__/
 *.pyc

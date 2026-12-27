@@ -1,0 +1,1 @@
+{"name":"shorts-studio","private":true,"dependencies":{"@napi-rs/canvas":"*","koffi":"*","@fontsource/poppins":"*"}}
