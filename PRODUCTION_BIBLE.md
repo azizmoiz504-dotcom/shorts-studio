@@ -1,32 +1,26 @@
-# Production bible v2 (27 Dec 2026)
+# Production bible v3 (28 Dec 2026): TRUE MONEY STORIES
 
 ## What we make
-One Short a day, 55-59 s, 1080x1920, 30 fps: a TRUE animal story played by little cartoon characters, for ADULTS (dry jokes, real stakes, never baby talk), about 25-30 shots.
-Owner's words: "make it really, really human-made"; "I want every shot to be new"; "make no mistakes"; the eyes in an early video were "not proper"; he judges the phone monster (S001) as the good level and the narrated dinosaur video as "not that good". The difference: a CHARACTER who wants something, jokes in the pictures, comic timing, and silence. Not a lecture with pictures.
-YouTube will not pay for videos that look made from a template. So every episode: new animal, new cast, new places, new kind of opening shot, new palette, new tune, new structure. Copy the TOOLS from S002_frog, never its shots, props or jokes. No other studio's name, logo, mascot or character, ever (no ducks-as-birds, no "in a nutshell"). No real people's likeness, no gore, nothing cruel for fun, no brands.
-Only free tools. Never spend money, never buy credits, never type or ask for a password.
+One Short a day, 45-49 s, 1080x1920, 30 fps: a TRUE story about money (rags to riches, frauds, blunders, lucky finds, refusals), told so simply that a person who watches once, with no sound, can retell it in one sentence.
+The owner killed the animal cartoons on 28 Dec: "I didn't even understand the video". He wants money and motivation, a very good hook, "genuinely a good story", something people watch to the end. Quality bar: episodes/M01_mistakes (then M02_dirt, M03_president).
+YouTube does not pay for videos that look made from a template: every episode has a new hero, new places, new opening picture, new tune and a new kind of story. Copy the TOOLS (story/kit.js), never the shots.
+Never: investment tips, get-rich promises, an "expert" voice, brands or logos on screen, a real person's likeness, real private people shown badly, other studios' style names. Only free tools. Never spend money, never type or ask for a password.
+
+## The story rules (these decide if people stay)
+- 0-3 s: the strangest true thing WITH the money number, hero big in the picture, counter on screen from frame 0. Then one "But first..." line that opens a question.
+- One hero, one goal, one problem, one turn, one payoff. "But" and "so", never "and then".
+- 120-140 words, grade-5 words, sentences of 12 words or fewer. Each sentence must be something a cartoon can show literally. The payoff comes in the last 6 seconds. Last line loops into the first.
+- Two good sources for every claim, links in facts.md. Doubtful details are left out.
 
 ## The order of work
-1. `bash setup.sh` must print SETUP OK. Read log.md. If an episode is marked PENDING_UPLOAD, upload that one first and count it as today's.
-   Then CLAIM your episode so two runs never make the same one: git pull, add a line `| SNNN | date | story | - | IN PROGRESS |` to log.md, push at once. An IN PROGRESS line older than 5 hours is a dead run: continue it from its NEXT.md or restart it under the same number.
-   Use your own new browser tabs (note their tabId) and pass tabId on every call; leave other tabs alone and close yours at the end.
-2. **Story.** Next unticked line in topics.md (skip one that feels like yesterday's). Research it; every claim in the voice needs TWO good sources (journals, universities, museums, park services, Audubon, Smithsonian, NatGeo). Write them in episodes/SNNN_name/facts.md with links. If a famous detail is doubtful, leave it out or say "seems to".
-3. **Script** -> script.json (format at the top of story/vo.py; copy the frog's). 125-150 spoken words. Rules:
-   - First sentence: 3-7 plain words, the strangest true thing, on screen at 0.0 s with the character big in frame. Never a greeting, never "did you know".
-   - One hero, one want, one problem, one turn, one payoff. Escalate every 5-8 s. "But" and "so", not "and then".
-   - Short sentences a friend would say. No lists of facts. No "delve", "fascinating", "nature is amazing". At least three jokes that are told by the PICTURE, not the voice.
-   - One moment of real silence (0.8-1.5 s) before or after the biggest beat.
-   - The last line leads back into the first so the loop feels meant. No "like and subscribe".
-4. **Voice**: `python3 story/vo.py EPISODE` -> art/vo.wav, times.json, caps.json. Total must be 55-59.3 s; tune gaps, speed (.85-1.05) and wording. Captions: one idea, max 2 lines, max ~24 letters a line. The ElevenLabs free plan has no commercial licence, so do not use its voices or music. Kokoro's af_heart is the channel's voice.
-5. **Shot list** in episodes/SNNN/shots.md: one line per shot: place, character pose, what MOVES, the joke, the sound. No two neighbouring shots with the same framing. At least 8 different places or angles.
-6. **Pictures in Google Flow** (section below): 7-10 backgrounds (9:16) and 3-4 pose sheets (3:2).
-7. `python3 story/upall.py EPISODE` (sheets take ~2 min each: run it in the background and wait), write sheets.json, `python3 story/cut.py EPISODE`, then LOOK at check_sprites.jpg.
-8. **film.js**: scenes as functions S.name(c,t,start,end) and CUTS built from times.json, like the frog's. Copy its small helpers (snow, frost, drip, hearts, puff) only if the story needs them; draw new props.
-9. **Check pictures** with contact sheets, fix, check again (section Quality).
-10. **score.py** (new tune, new instruments, follows every beat of THIS story) and **sound.py** (every visible action has a sound). Voice must sit 7-20 dB over the bed, LUFS -14.
-11. `bash story/make.sh EPISODE SECONDS` -> out/final.mp4 (run it detached with setsid nohup and poll; ~5 min). Final review of the finished file: 40+ stills from the mp4, first frame, last frame, sound levels, length under 59.9 s, under 60 MB.
-12. **Upload and schedule** (section below), then log.md, topics.md tick, commit (src pictures, code, json; art/ and out/ are ignored) and push to main.
-13. One SendUserMessage to the owner: title, link, date it goes public, weakest thing you noticed. Max 5 short plain lines.
+1. `bash setup.sh` must print SETUP OK. Read log.md. If an episode says READY (finished, not uploaded), only upload that one today and stop. If one is IN PROGRESS and older than 5 hours, continue it. Otherwise claim the next unticked story in topics.md: add `| MNN | date | story | - | IN PROGRESS |` to log.md, push at once.
+2. facts.md, then script.json (format in story/vo.py; copy M01's). `python3 story/vo.py EPISODE` (voice am_michael, free). Total 45-49 s.
+3. Pictures (section below): 3 sheets (3:2: hero in 6 poses, other people in 6 poses, 6 objects) and 5-6 backgrounds (9:16).
+4. `python3 story/upall.py EPISODE` in the background (about 2 min per sheet), sheets.json, `python3 story/cut.py EPISODE`, LOOK at check_sprites.jpg.
+5. Follow BRIEF.md for film.js, score.py, sound.py, checks and the render.
+6. **Cold-viewer test**: a fresh helper (Agent) that knows nothing gets ONLY a contact sheet of 24 stills (no captions explained, no script) and must retell the story in one sentence and name any confusing picture. If it is wrong, fix those shots before uploading.
+7. Upload and schedule (below), log.md, tick topics.md, commit, push.
+8. One SendUserMessage: title, link, date, weakest thing. Max 4 short plain lines.
 
 ## Pictures in Google Flow
 Built-in browser on the owner's PC (tools mcp__remote-devices__Claude_Browser__*), https://flow.google.com, already signed in. Use the IMAGE model Nano Banana: 0 credits. Never generate video or anything that shows a credit cost. Start a NEW project for each episode. ChatGPT and Gemini tabs are signed in too, as a backup for pictures.
@@ -41,6 +35,10 @@ window.__U=[...document.images].filter(i=>i.alt.startsWith('Tile')).map(i=>i.src
   resize_window to 1248x832 for sheets or 768x1376 for backgrounds, then browser_batch: `await __s(k)`, wait 1, screenshot. Each screenshot result names a file under /tmp/claude-tool-results/: copy it to episodes/SNNN/src/NAME.jpg (sheets must be named sh*.jpg). Black borders are cut off automatically. Afterwards remove #__ov and resize_window preset "desktop".
 - Coordinates in sheets.json are pixels of src/sh*.jpg: "at" any point on the body, "eyes" any point on each white.
 
+- If a page says "unusual activity" or a limit is reached: STOP using that site for the day and use another one (Flow, ChatGPT and Gemini tabs are signed in). Never try to get around it. ChatGPT free gives about 3 pictures, then a pause of hours.
+- Style sentence that worked for M01-M03: "bold clean black outlines, simple big shapes, flat bright colours with one soft shadow, uncluttered".
+- The browser pane is hidden, so pages only repaint when a screenshot is taken: take a small screenshot between steps before every click.
+
 ## Eyes (the owner's number one complaint)
 - cut.py removes the painted whites and stores their exact shape; engine.js draws every eye with story/eye.js. Never leave a blank white eye, never paint a pupil by hand.
 - Both eyes look the same way (one `look` for the character). Look at what the scene is about: the falling leaf, the other character, or straight at us for a joke.
@@ -49,7 +47,7 @@ window.__U=[...document.images].filter(i=>i.alt.startsWith('Tile')).map(i=>i.src
 - Crop EVERY face at full size at least once, both at the start and end of its shot.
 
 ## Making it feel animated by hand
-Something in every shot moves with weight: breathing (pn), anticipation before a jump, squash on landing (sqz), follow-through (wob), a hit shakes the camera for 0.2 s. Cameras drift slowly and pop in ('o' easing) on a punchline. Hold still for a deadpan. Change the shot every 1.2-3 s. Light the actor to match the place (amb: colour, amount, rim colour). Shadow under everybody. Weather in front of the lens. Same character = same size logic between shots.
+Something in every shot moves with weight: breathing (pn), anticipation before a jump, squash on landing (sqz), follow-through (wob), a hit shakes the camera for 0.2 s. Cameras drift slowly and pop in ('o' easing) on a punchline. Hold still for a deadpan. A shot lasts 1.2-3.5 s. Light the actor to match the place (amb: colour, amount, rim colour). Shadow under everybody. Weather in front of the lens. Same character = same size logic between shots.
 
 ## Quality (nobody checks after you)
 Make contact sheets with `node story/render.js EPISODE sheet t1,t2,... out.jpg 7 270` for every shot (start, middle, end) and `... 4 620` for close looks. At least two full passes. Fail and fix if any of these:
@@ -67,7 +65,7 @@ Everything goes to the channel Imredguy, id UCFCbsF8oa34Pp-pwIlAXPmQ. If Studio 
 2. `bash tools/handoff_file.sh EPISODE/out/final.mp4 SNNN` prints a raw URL.
 3. Open https://studio.youtube.com/channel/UCFCbsF8oa34Pp-pwIlAXPmQ/videos/upload?d=ud . Check `document.querySelector('#entity-name').innerText` is Imredguy.
 4. In the page: `window.__r='';(async()=>{const b=await(await fetch(URL)).blob();const f=new File([b],'SNNN.mp4',{type:'video/mp4'});const d=new DataTransfer();d.items.add(f);const i=document.querySelector('ytcp-uploads-file-picker input[type=file]');i.files=d.files;i.dispatchEvent(new Event('change',{bubbles:true}));__r='sent '+b.size})()` then wait and read `__r` (a call may last 45 s at most, so do not await it).
-5. Title and description: CLICK the box with the mouse (screenshot first), press ctrl+a in the title, then in the page `document.activeElement.id==='textbox'&&document.execCommand('insertText',false,TEXT)`. Never use execCommand('selectAll') without that click: it grabs the whole page and writes nothing. Read both boxes back. Title: under 60 letters, the strange thing in plain words + one or two emoji. Description: 2-3 human sentences, the main sources by name, 3 hashtags (#shorts #animals #animation).
+5. Title and description: CLICK the box with the mouse (screenshot first), press ctrl+a in the title, then in the page `document.activeElement.id==='textbox'&&document.execCommand('insertText',false,TEXT)`. Never use execCommand('selectAll') without that click: it grabs the whole page and writes nothing. Read both boxes back. Title: under 60 letters, the strange thing in plain words + one or two emoji. Description: 2-3 human sentences, the main sources by name, 3 hashtags (#shorts #money #truestory).
 6. Radios by name: VIDEO_MADE_FOR_KIDS_NOT_MFK. Click `#toggle-button` (Show more): VIDEO_HAS_ALTERED_CONTENT_NO (a cartoon, nothing realistic) and VIDEO_PAID_PRODUCT_PLACEMENT_NO.
 7. Read back which radios are checked (they can reset while the file is still uploading). `#next-button` three times (1.8 s apart). `#second-container-expand-button` opens Schedule. Click the date field and click the day in the calendar. Then click the time field, and in the page click the list item whose text is 22:00: `[...document.querySelectorAll('tp-yt-paper-item,[role=option]')].find(e=>e.innerText.trim()==='22:00').click()`.
 8. Wait for "Checks complete. No issues found." Read date and time back. `#done-button` must say Schedule; click it; the dialog says "Video scheduled" and shows the link. If a copyright issue shows, do not schedule: report it.

@@ -1,0 +1,42 @@
+// Shared little helpers for the money stories. const K=require('../../story/kit.js')(M);  Everything is drawn in plate units (cam z 1.1 = screen pixels).
+const {GlobalFonts}=require('@napi-rs/canvas');const FF=__dirname+'/../node_modules/@fontsource/';
+GlobalFonts.registerFromPath(FF+'special-elite/files/special-elite-latin-400-normal.woff2','TYPE');GlobalFonts.registerFromPath(FF+'caveat/files/caveat-latin-700-normal.woff2','HAND');
+module.exports=M=>{const {pn,cam,plate,spr,shadow,blink,rng,rgba,circ,ell,rr,sin,cos,abs,max,min,pow,floor,exp,PI,TAU,clamp,lerp,pr,E,W,H}=M;
+const F=(c,col,f)=>{c.fillStyle=col;c.beginPath();f(c);c.fill()},ST=(c,w,col,f)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();f(c);c.stroke()};
+const br=(k,t,s=3,a=1)=>pn(k,.5,.62,.6,.42,0,0,0,1+.012*a*sin(t*s),1-.010*a*sin(t*s));
+// actor: sprite with shadow, breathing and automatic blinks. o.look [x,y], o.lid, o.e {more eye options}, o.hs more pins, o.sh shadow alpha (0 = none), o.amb scene light
+let sd=0;const actor=(c,t,k,x,y,h,o={})=>{if(o.amb)o={...o,amb:[o.amb[0],o.amb[1],'#fff',0,0]}; /* no rim light: it eats the black outline */ if(o.sh!==0)shadow(c,x,y-4,h*(o.sw||.2),'#120a1c',o.sh||.42,.14);const s=k.length*1.37+x*.01;spr(c,k,x,y,h,{...o,hs:[br(k,t,o.bs||3.1,o.ba??1),...(o.hs||[])],eyes:{look:o.look||[0,0],p:o.p||.6,...(o.e||{}),lid:max(o.lid||0,blink(t,s,o.bp||2.9))}})};
+// walk cycle feel: returns {y,rot} to add. speed = steps per second
+const walk=(t,sp=2.2,up=16,ro=.03)=>({y:-abs(sin(t*sp*PI))*up,rot:sin(t*sp*PI)*ro});
+// redraw a part of the background in front of the actors (desk, table, counter). pts in plate units
+const front=(c,k,pts)=>{c.save();c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.clip();plate(c,k);c.restore()};
+const bill=(c,s,fl=1)=>{c.save();c.scale(1,max(.12,abs(fl)));rr(c,-s,-s*.5,2*s,s,s*.08,'#5aa84f');ST(c,s*.07,'#173d1c',c=>c.roundRect(-s,-s*.5,2*s,s,s*.08));c.strokeStyle='#a9dc93';c.lineWidth=s*.05;c.strokeRect(-s*.84,-s*.36,s*1.68,s*.72);circ(c,0,0,s*.25,'#a9dc93');c.fillStyle='#1d5a27';c.font=`${s*.42}px P8`;c.textAlign='center';c.textBaseline='middle';c.fillText('$',0,s*.02);c.restore()};
+const RR=(()=>{const r=rng(77),o=[];for(let i=0;i<120;i++)o.push([r(),r(),r(),r()*TAU,r()]);return o})();
+// falling money. n bills, sp speed, y0 start offset; t0 = when the first ones enter
+const rain=(c,t,n=26,sp=.38,t0=-9,s0=46)=>{for(let i=0;i<n;i++){const[x,y,d,p]=RR[i];const u=(t-t0)*sp*(.7+d*.6)-y*(t0>-9?.9:0)+(t0>-9?0:y);if(u<0)continue;const v=u%1;c.save();c.translate(x*1200+60*sin(v*8+p),v*2400-140);c.rotate(p+v*4);bill(c,s0*(.6+d*.7),cos(v*17+p));c.restore()}};
+// bills thrown up from a point
+const fountain=(c,t,t0,x,y,n=18,v=1300,g=1900,s=44)=>{const q=t-t0;if(q<0||q>2.6)return;for(let i=0;i<n;i++){const[a,b,d,p]=RR[i+40],an=-PI/2+(a-.5)*1.5,k=v*(.55+b*.6);const X=x+cos(an)*k*q,Y=y+sin(an)*k*q+.5*g*q*q;c.save();c.translate(X,Y);c.rotate(p+q*5*(a-.5));bill(c,s*(.7+d*.5),cos(q*11+p));c.restore()}};
+const coin=(c,s,fl=1)=>{c.save();c.scale(max(.14,abs(fl)),1);circ(c,0,0,s,'#f6b81e');circ(c,0,0,s*.76,'#ffd65a');ST(c,s*.12,'#6b3d05',c=>c.arc(0,0,s,0,TAU));c.fillStyle='#a86408';c.font=`${s*1.15}px P8`;c.textAlign='center';c.textBaseline='middle';c.fillText('$',0,s*.05);c.restore()};
+// a sheet of paper, centre x,y. draw(c) works with 0,0 at its top left corner
+const paper=(c,x,y,w,h,rot,draw,col='#fffdf4')=>{c.save();c.translate(x,y);c.rotate(rot||0);c.save();c.shadowColor='rgba(10,6,20,.5)';c.shadowBlur=40;c.shadowOffsetY=18;rr(c,-w/2,-h/2,w,h,10,col);c.restore();ST(c,7,'#14101c',c=>c.roundRect(-w/2,-h/2,w,h,10));c.beginPath();c.rect(-w/2,-h/2,w,h);c.clip();c.translate(-w/2,-h/2);draw&&draw(c);c.restore()};
+const type=(c,s,x,y,z,col='#1b1822',f='TYPE',al='left')=>{c.font=`${z}px ${f}`;c.textAlign=al;c.textBaseline='alphabetic';c.fillStyle=col;c.fillText(s,x,y);return c.measureText(s).width};
+const typed=(s,t,t0,cps=14)=>s.slice(0,max(0,floor((t-t0)*cps)));
+// hand-drawn red circle / cross that draws itself (u 0..1)
+const redO=(c,x,y,rx,ry,u,w=14,col='#e01b2c')=>{if(u<=0)return;ST(c,w,col,c=>{for(let i=0;i<=60*u;i++){const a=-2.4+i/60*TAU*1.08,k=1+.05*sin(a*2)+i*.0009;const X=x+cos(a)*rx*k,Y=y+sin(a)*ry*k;i?c.lineTo(X,Y):c.moveTo(X,Y)}})};
+const redX=(c,x,y,s,u,w=22,col='#e01b2c')=>{if(u<=0)return;const a=clamp(u*2),b=clamp(u*2-1);ST(c,w,col,c=>{c.moveTo(x-s,y-s);c.lineTo(x-s+2*s*a,y-s+2*s*a);if(b>0){c.moveTo(x+s,y-s);c.lineTo(x+s-2*s*b,y-s+2*s*b)}})};
+// a wet brush stroke of paint from x0 to x1
+const dab=(c,x0,x1,y,h,u,col='#ffffff',ln='#d5d8e2')=>{if(u<=0)return;const x=lerp(x0,x1,clamp(u));c.save();F(c,ln,c=>{c.moveTo(x0-8,y-h*.48+5);c.quadraticCurveTo((x0+x)/2,y-h*.6+5,x+6,y-h*.42+5);c.lineTo(x+16,y+h*.1);c.lineTo(x,y+h*.52+6);c.quadraticCurveTo((x0+x)/2,y+h*.62+6,x0-6,y+h*.46+6);c.closePath()});F(c,col,c=>{c.moveTo(x0-8,y-h*.48);c.quadraticCurveTo((x0+x)/2,y-h*.62,x+4,y-h*.44);c.lineTo(x+13,y-h*.2);c.lineTo(x+5,y);c.lineTo(x+12,y+h*.25);c.lineTo(x,y+h*.48);c.quadraticCurveTo((x0+x)/2,y+h*.6,x0-6,y+h*.44);c.closePath()});c.restore()};
+// comic impact lines around a point, q = seconds since the hit
+const hitL=(c,x,y,q,r0=120,r1=420,n=10,col='#fff',w=16)=>{if(q<0||q>.34)return;const u=q/.34;ST(c,w*(1-u),col,c=>{for(let i=0;i<n;i++){const a=i/n*TAU+.2,A=lerp(r0,r1,E.out(u)),B=lerp(r0*1.15,r1*1.25,E.out(min(1,u*1.5)));c.moveTo(x+cos(a)*A,y+sin(a)*A);c.lineTo(x+cos(a)*B,y+sin(a)*B)}})};
+// slow turning rays behind a hero (a real place must still be visible: keep a low)
+const rays=(c,x,y,t,col='#ffe27a',a=.35,n=14,R=1700)=>{c.save();c.globalAlpha*=a;c.translate(x,y);c.rotate(t*.18);F(c,col,c=>{for(let i=0;i<n;i++){const k=i/n*TAU;c.moveTo(0,0);c.lineTo(cos(k)*R,sin(k)*R);c.lineTo(cos(k+PI/n)*R,sin(k+PI/n)*R);c.closePath()}});c.restore()};
+const puff=(c,t,t0,x,y,s=1,col='#ffffff')=>{const u=(t-t0)/.55;if(u<0||u>1)return;c.save();c.globalAlpha*=.85*(1-u);for(let i=0;i<9;i++){const a=i/9*TAU;circ(c,x+cos(a)*(40+130*E.out(u))*s,y+sin(a)*(26+80*E.out(u))*s,(46-26*u)*s,col)}c.restore()};
+// light bulb over a head, pops at t0
+const bulb=(c,t,t0,x,y,s=1)=>{if(t<t0)return;const k=E.back(pr(t,t0,t0+.22))*s;c.save();c.translate(x,y);M.glow(c,0,0,260*k,'#ffe27a',.55);c.scale(k,k);c.rotate(.06*sin(t*6));circ(c,0,-20,62,'#ffe45c');ST(c,8,'#2a1c08',c=>c.arc(0,-20,62,PI*.72,PI*2.28));rr(c,-28,36,56,40,8,'#b9bfca');ST(c,7,'#2a1c08',c=>{c.roundRect(-28,36,56,40,8);c.moveTo(-28,56);c.lineTo(28,50)});ST(c,7,'#b8790a',c=>{c.moveTo(-20,34);c.lineTo(-16,-12);c.lineTo(0,6);c.lineTo(16,-12);c.lineTo(20,34)});for(let i=0;i<5;i++){const a=-PI/2+(i-2)*.62;ST(c,9,'#ffe45c',c=>{c.moveTo(cos(a)*92,-20+sin(a)*92);c.lineTo(cos(a)*(120+6*sin(t*9)),-20+sin(a)*(120+6*sin(t*9)))})}c.restore()};
+const sweat=(c,t,x,y,s=1)=>{for(let i=0;i<3;i++){const u=(t*1.2+i/3)%1;c.save();c.globalAlpha*=sin(u*PI);c.translate(x+(i-1)*70*s,y+u*90*s);F(c,'#8fd8ff',c=>{c.moveTo(0,-22*s);c.quadraticCurveTo(18*s,8*s,0,16*s);c.quadraticCurveTo(-18*s,8*s,0,-22*s)});ST(c,4*s,'#1d5a86',c=>{c.moveTo(0,-22*s);c.quadraticCurveTo(18*s,8*s,0,16*s);c.quadraticCurveTo(-18*s,8*s,0,-22*s)});c.restore()}};
+// big outlined word in the picture (use very rarely)
+const word=(c,s,x,y,z,col='#fff',rot=0,ln='#12101c')=>{c.save();c.translate(x,y);c.rotate(rot);c.font=`${z}px P8`;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.strokeStyle=ln;c.lineWidth=z*.22;c.strokeText(s,0,0);c.fillStyle=col;c.fillText(s,0,0);c.restore()};
+// speech bubble with a small tail pointing to (tx,ty)
+const bubble=(c,s,x,y,z,tx,ty,k=1)=>{if(k<=0)return;c.save();c.translate(x,y);c.scale(k,k);c.font=`${z}px P8`;const w=c.measureText(s).width+z*1.2,h=z*1.9,p=c=>{c.roundRect(-w/2,-h/2,w,h,h*.42)};const a=Math.atan2(ty-y,tx-x),L=min(200,Math.hypot(tx-x,ty-y));const tail=c=>{c.moveTo(cos(a+1.2)*h*.3,sin(a+1.2)*h*.3);c.lineTo(cos(a)*L,sin(a)*L);c.lineTo(cos(a-1.2)*h*.3,sin(a-1.2)*h*.3)};ST(c,18,'#14101c',c=>{p(c)});ST(c,18,'#14101c',tail);F(c,'#fff',c=>p(c));F(c,'#fff',tail);c.fillStyle='#14101c';c.textAlign='center';c.textBaseline='middle';c.fillText(s,0,z*.05);c.restore()};
+const snow=(c,t,n=60,a=.85)=>{for(let i=0;i<n;i++){const[x,y,d,p]=RR[i%120];c.globalAlpha=a*(.4+.6*d);circ(c,((x+t*.03*d+.02*sin(t*1.3+p))%1)*1200,((y+t*.13*(.5+d))%1)*2200-60,3+d*8,'#fff')}c.globalAlpha=1};
+return{F,ST,br,actor,walk,front,bill,rain,fountain,coin,paper,type,typed,redO,redX,dab,hitL,rays,puff,bulb,sweat,word,bubble,snow,RR}};

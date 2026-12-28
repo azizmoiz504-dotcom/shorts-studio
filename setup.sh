@@ -2,8 +2,8 @@
 # One-time setup in a fresh session. Run from the repo root: bash setup.sh   (give it a 10 minute timeout)
 set -e
 which fluidsynth ffmpeg gcc >/dev/null 2>&1 || (apt-get update -qq; apt-get install -y -qq fluidsynth ffmpeg gcc) >/dev/null 2>&1 || true
-python3 - <<'P' || pip install --break-system-packages -q kokoro-onnx soundfile scipy numpy mido pyloudnorm opencv-python-headless torch 2>&1 | tail -1
-import kokoro_onnx,soundfile,scipy,mido,pyloudnorm,cv2,torch
+python3 - <<'P' || pip install --break-system-packages -q kokoro-onnx soundfile scipy numpy mido pyloudnorm opencv-python-headless torch pocketsphinx 2>&1 | tail -1
+import kokoro_onnx,soundfile,scipy,mido,pyloudnorm,cv2,torch,pocketsphinx
 P
 [ -d node_modules/koffi ] || npm i --silent
 cd story

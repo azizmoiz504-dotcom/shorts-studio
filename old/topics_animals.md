@@ -1,0 +1,45 @@
+# Stories (tick when scheduled). One animal, one unbelievable true thing, one little character arc.
+Never the same animal, place, cast or opening shot twice. Skip any story whose facts do not survive two good sources.
+Mix the feelings: funny, scary, sweet, sad, triumphant. Never two of the same kind in a row. Keep the hook a plain sentence of 3-7 words.
+- [x] S001 the monster in your phone (before the niche was fixed)
+- [x] S002 wood frog that freezes solid and comes back
+- [ ] The cockroach that gets walked like a dog - jewel wasp stings its brain, leads it home by the antenna
+- [ ] The octopus mum who never eats again - guarded her eggs 53 months (deep sea, Monterey), sad and beautiful
+- [ ] The crab that throws punches with a flash of light - mantis shrimp (not a crab): 23 m/s, boiling bubbles
+- [ ] The sheepdog of the sky: the bird that sleeps while flying - frigatebird, seconds of sleep, half a brain
+- [ ] The rat that finds landmines - Magawa, gold medal, cleared 71 mines (verify), retired hero
+- [ ] The pigeon that saved 194 soldiers - Cher Ami 1918 (check the disputed parts, say only what holds)
+- [ ] The bear that joined the army - Wojtek, Polish 22nd company, carried ammunition crates
+- [ ] The penguin who proposes with a rock - Adelie/gentoo pebble theft and nest politics
+- [ ] The jellyfish that grows young again - Turritopsis dohrnii
+- [ ] The spider that dances or dies - peacock spider male, danced to by an unimpressed female
+- [ ] The bird that lies for a living - fork-tailed drongo false alarms to steal meerkats' food
+- [ ] The fish that builds art for love - white-spotted pufferfish sand circles, 7-9 days
+- [ ] The whale nobody could understand - the 52-hertz whale (say clearly what is and is not known)
+- [ ] The ant that explodes - Colobopsis explodens
+- [ ] The snail that lived on a museum card for four years - British Museum desert snail, 1846-1850
+- [ ] The lizard that shoots blood from its eyes - horned lizard vs coyote
+- [ ] The honey badger that keeps escaping - Stoffel (use only documented escapes)
+- [ ] The squirrel that forgets, and plants a forest - buried nuts
+- [ ] The cuckoo that kidnaps a whole family - brood parasite chick, horror-comedy
+- [ ] The tiny shrimp that is louder than a gunshot - pistol shrimp bubble, sonoluminescence
+- [ ] The goose that flew over the Himalayas - bar-headed goose
+- [ ] The tortoise that saved his species - Diego, Espanola Galapagos (about 40 % of the babies, then retired)
+- [ ] The wasp that lives inside a fig - what is really in your fruit
+- [ ] The mouse that howls at the moon and eats scorpions - grasshopper mouse
+- [ ] The dolphin that gets high on a pufferfish - filmed 2013; say "seems to"
+- [ ] The crow that never forgets your face - University of Washington mask experiment
+- [ ] The sloth's weekly death mission - climbs down to poo once a week
+- [ ] The duck with a penguin's job: the emperor dad with an egg on his feet - 2 months, no food
+- [ ] The beetle that boils its enemies - bombardier beetle, 100 C
+- [ ] The eel nobody has ever seen being born - Sargasso Sea mystery, Freud cut up 400
+- [ ] The parrot who asked what colour he was - Alex the grey parrot
+- [ ] The cat who co-wrote a physics paper - F.D.C. Willard, 1975
+- [ ] The bees that cook a hornet alive - Japanese honeybee ball at 46 C
+- [ ] The swift that does not land for ten months
+- [ ] The fish that shoots insects out of the air - archerfish does the maths
+- [ ] The zombie ant's last climb - Ophiocordyceps
+- [ ] The elephant that remembered her - Shirley and Jenny reunion, 1999
+- [ ] The tardigrade that survived space - 2007 FOTON-M3
+- [ ] The hermit crabs who queue for houses - vacancy chain
+- [ ] The dog who waited nine years - Hachiko (handle with respect, quiet ending)
