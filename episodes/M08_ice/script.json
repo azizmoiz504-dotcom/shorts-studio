@@ -1,0 +1,79 @@
+{
+"title": "Everyone Laughed. Then He Sold Ice to India",
+"voice": "am_michael",
+"speed": 1.12,
+"start": 0.08,
+"lines": [
+{
+"id": "hook",
+"say": "Frozen pond water made him two_hundred_and_twenty_thousand_dollars in one hot city.",
+"gap": 0.1,
+"show": "Frozen pond water made him $220,000 in one hot city."
+},
+{
+"id": "jail0",
+"say": "But first, he went to prison.",
+"gap": 0.3
+},
+{
+"id": "who",
+"say": "Frederic lives where ponds freeze. He wants to sell ice in hot places.",
+"gap": 0.25
+},
+{
+"id": "laugh",
+"say": "People think he is crazy. Even the newspaper jokes.",
+"gap": 0.3
+},
+{
+"id": "ship",
+"say": "So he buys a ship, and fills it with ice.",
+"gap": 0.25
+},
+{
+"id": "melt",
+"say": "But three weeks later, much of it is water. He loses money.",
+"gap": 0.3
+},
+{
+"id": "again",
+"say": "So he tries again. And loses again.",
+"gap": 0.45
+},
+{
+"id": "saw",
+"say": "But he learns. Sawdust keeps the ice cold.",
+"gap": 0.3
+},
+{
+"id": "jail",
+"say": "But now he owes too much. So they lock him up.",
+"gap": 0.65
+},
+{
+"id": "out",
+"say": "When he gets out, sheriffs chase him to his ship.",
+"gap": 0.3
+},
+{
+"id": "sell",
+"say": "But this time, the ice makes money.",
+"gap": 0.3
+},
+{
+"id": "india",
+"say": "Later, he sends a ship to India. Four months at sea.",
+"gap": 0.3
+},
+{
+"id": "open",
+"say": "People think it is a joke. But over half the ice is still there.",
+"gap": 0.6
+},
+{
+"id": "end",
+"say": "So they stop laughing, and start buying. And what made him rich?",
+"gap": 0.35
+}
+]
+}

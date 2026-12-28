@@ -1,0 +1,85 @@
+{
+"title": "He Sold $5 Peelers in a $1,000 Suit",
+"voice": "am_michael",
+"speed": 1.12,
+"start": 0.08,
+"lines": [
+{
+"id": "hook",
+"say": "A thousand_dollar suit. And he sits on the street, peeling carrots.",
+"gap": 0.1,
+"show": "A $1,000 suit. And he sits on the street, peeling carrots."
+},
+{
+"id": "what0",
+"say": "But first, look what he sells. A five_dollar peeler.",
+"gap": 0.3,
+"show": "But first, look what he sells. A $5 peeler."
+},
+{
+"id": "who",
+"say": "This is Joe. As a boy, he sees street sellers put on a show.",
+"gap": 0.2
+},
+{
+"id": "boy",
+"say": "So he leaves school, and sells comic books.",
+"gap": 0.3
+},
+{
+"id": "ny",
+"say": "Years later, in New York, he finds this little peeler.",
+"gap": 0.25
+},
+{
+"id": "stool",
+"say": "He has no shop. Just a stool, and a pile of carrots.",
+"gap": 0.3
+},
+{
+"id": "show",
+"say": "He peels. He jokes. People stop. And they buy.",
+"gap": 0.35
+},
+{
+"id": "police",
+"say": "But he has no permit. So the police move him.",
+"gap": 0.3
+},
+{
+"id": "again",
+"say": "He sits somewhere else, and peels again.",
+"gap": 0.35
+},
+{
+"id": "small",
+"say": "Joe believes small money adds up fast.",
+"gap": 0.3
+},
+{
+"id": "sold",
+"say": "He sells tens of thousands.",
+"gap": 0.35
+},
+{
+"id": "night",
+"say": "At night, he drinks champagne in a fancy hotel.",
+"gap": 0.25
+},
+{
+"id": "home",
+"say": "Then he goes home, to his wife's apartment on Park Avenue.",
+"gap": 0.35
+},
+{
+"id": "maid",
+"say": "And what is in the maid's room? Boxes of peelers.",
+"gap": 0.4
+},
+{
+"id": "end",
+"say": "Next morning, same street. Same suit.",
+"gap": 0.4
+}
+]
+}

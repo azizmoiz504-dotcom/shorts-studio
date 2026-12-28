@@ -1,81 +1,81 @@
 {
-"title": "Their Fake Coin Sold for $3 Million",
-"voice": "am_michael",
-"speed": 1.12,
-"start": 0.08,
-"lines": [
-{
-"id": "hook",
-"say": "This five-cent coin sold for more than three_million_dollars.",
-"gap": 0.1,
-"show": "This five-cent coin sold for more than $3~MILLION."
-},
-{
-"id": "fake0",
-"say": "But first, experts said it was a fake.",
-"gap": 0.3
-},
-{
-"id": "who",
-"say": "It belongs to this man's uncle, a coin collector. When he dies, experts check his coins.",
-"gap": 0.25
-},
-{
-"id": "no",
-"say": "They look at this one. Not real.",
-"gap": 0.35
-},
-{
-"id": "mom",
-"say": "But his mom does not throw it away. So she puts it in her closet.",
-"gap": 0.3
-},
-{
-"id": "years",
-"say": "There it sits. Ten years. Twenty. Forty.",
-"gap": 0.4
-},
-{
-"id": "news",
-"say": "Then, big news. Only five of these coins exist. And one is missing.",
-"gap": 0.25
-},
-{
-"id": "reward",
-"say": "Find it, and dealers will pay one_million_dollars.",
-"gap": 0.3,
-"show": "Find it, and dealers will pay $1~MILLION."
-},
-{
-"id": "show",
-"say": "So the family takes the old fake to a coin show. The other four are there.",
-"gap": 0.3
-},
-{
-"id": "night",
-"say": "Late at night, six experts put them side by side.",
-"gap": 0.3
-},
-{
-"id": "look",
-"say": "They look. And look. And look.",
-"gap": 0.9
-},
-{
-"id": "real",
-"say": "It is real.",
-"gap": 0.5
-},
-{
-"id": "sold",
-"say": "Ten years later, the family sells it. For more than three_million_dollars.",
-"gap": 0.35,
-"show": "Ten years later, the family sells it. For more than $3~MILLION."
-},
-{
-"id": "end",
-"say": "Not bad, for a fake five cents.",
-"gap": 0.4
-}
-]
+ "title": "Their Fake Coin Sold for $3 Million",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "start": 0.08,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "This five-cent coin sold for more than three_million_dollars.",
+   "gap": 0.1,
+   "show": "This five-cent coin sold for more than $3~MILLION."
+  },
+  {
+   "id": "fake0",
+   "say": "But first, experts said it was a fake.",
+   "gap": 0.3
+  },
+  {
+   "id": "who",
+   "say": "It belongs to this man's uncle, a coin collector. When he dies, experts check his coins.",
+   "gap": 0.25
+  },
+  {
+   "id": "no",
+   "say": "They look at this one. Not real.",
+   "gap": 0.35
+  },
+  {
+   "id": "mom",
+   "say": "But his mom does not throw it away. So she puts it in her closet.",
+   "gap": 0.3
+  },
+  {
+   "id": "years",
+   "say": "There it sits. Ten years. Twenty. Forty.",
+   "gap": 0.4
+  },
+  {
+   "id": "news",
+   "say": "Then, big news. Only five of these coins exist. And one is missing.",
+   "gap": 0.25
+  },
+  {
+   "id": "reward",
+   "say": "Find it, and dealers will pay one_million_dollars.",
+   "gap": 0.3,
+   "show": "Find it, and dealers will pay $1~MILLION."
+  },
+  {
+   "id": "show",
+   "say": "So the family takes the old fake to a coin show. The other four are there.",
+   "gap": 0.3
+  },
+  {
+   "id": "night",
+   "say": "So experts put all five side by side.",
+   "gap": 0.3
+  },
+  {
+   "id": "look",
+   "say": "They look. And look. And look.",
+   "gap": 0.9
+  },
+  {
+   "id": "real",
+   "say": "It is real.",
+   "gap": 0.5
+  },
+  {
+   "id": "sold",
+   "say": "Ten years later, the family sells it. For more than three_million_dollars.",
+   "gap": 0.35,
+   "show": "Ten years later, the family sells it. For more than $3~MILLION."
+  },
+  {
+   "id": "end",
+   "say": "Not bad, for a fake five cents.",
+   "gap": 0.4
+  }
+ ]
 }

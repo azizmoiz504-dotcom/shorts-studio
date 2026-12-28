@@ -1,0 +1,83 @@
+{
+"title": "He Sold the Safety Pin for $400",
+"voice": "am_michael",
+"speed": 1.12,
+"start": 0.08,
+"lines": [
+{
+"id": "hook",
+"say": "He invented the safety pin, and sold it for four_hundred_dollars.",
+"gap": 0.1,
+"show": "He invented the safety pin, and sold it for $400."
+},
+{
+"id": "debt0",
+"say": "But first, he owed a man fifteen_dollars.",
+"gap": 0.3,
+"show": "But first, he owed a man $15."
+},
+{
+"id": "who",
+"say": "Walter invents all day. A street sweeper. A new pen. Even shoes for walking on ceilings.",
+"gap": 0.25
+},
+{
+"id": "broke",
+"say": "But he is always short of money.",
+"gap": 0.3
+},
+{
+"id": "ask",
+"say": "One day, the man who draws his plans wants his fifteen_dollars.",
+"gap": 0.25,
+"show": "One day, the man who draws his plans wants his $15."
+},
+{
+"id": "wire",
+"say": "Walter is broke. So he picks up some wire. He bends it. He twists it.",
+"gap": 0.35
+},
+{
+"id": "three",
+"say": "Three hours later, he has a new kind of pin.",
+"gap": 0.25
+},
+{
+"id": "works",
+"say": "One end is a spring. The other end hides the sharp point. No more poking.",
+"gap": 0.35
+},
+{
+"id": "sell",
+"say": "So he sells the idea. For four_hundred_dollars.",
+"gap": 0.25,
+"show": "So he sells the idea. For $400."
+},
+{
+"id": "paid",
+"say": "Now he can pay the fifteen. Problem solved.",
+"gap": 0.5,
+"show": "Now he can pay the $15. Problem solved."
+},
+{
+"id": "others",
+"say": "But other people start selling his pin. And they make millions.",
+"gap": 0.35
+},
+{
+"id": "him",
+"say": "Walter never gets a share.",
+"gap": 0.5
+},
+{
+"id": "same",
+"say": "His pin still looks almost the same today. But almost nobody knows his name.",
+"gap": 0.35
+},
+{
+"id": "end",
+"say": "So, who was Walter?",
+"gap": 0.35
+}
+]
+}

@@ -1,0 +1,75 @@
+{
+"title": "20 Companies Said No to His $200 Million Idea",
+"voice": "am_michael",
+"speed": 1.12,
+"start": 0.08,
+"lines": [
+{
+"id": "hook",
+"say": "Over twenty companies refused his two_hundred_million_dollar idea.",
+"gap": 0.1,
+"show": "Over 20 companies refused his $200~MILLION idea."
+},
+{
+"id": "fire0",
+"say": "But first, it set his kitchen on fire.",
+"gap": 0.3
+},
+{
+"id": "who",
+"say": "Chester studies law at night, but he can't buy the books.",
+"gap": 0.2
+},
+{
+"id": "hand",
+"say": "So he copies them by hand. Until his hand hurts.",
+"gap": 0.3
+},
+{
+"id": "idea",
+"say": "He wants a machine that copies for him. So he cooks chemicals on the stove.",
+"gap": 0.25
+},
+{
+"id": "smell",
+"say": "Smoke. Flames. And the smell of rotten eggs.",
+"gap": 0.35
+},
+{
+"id": "room",
+"say": "His wife is angry. So he moves to a back room.",
+"gap": 0.25
+},
+{
+"id": "works",
+"say": "There, he and a helper use light and powder. Words appear on paper.",
+"gap": 0.3
+},
+{
+"id": "no",
+"say": "So he shows it to big companies. No. No. No.",
+"gap": 0.35
+},
+{
+"id": "yes",
+"say": "But then, one engineer holds up the little paper. And his team says yes.",
+"gap": 0.3
+},
+{
+"id": "button",
+"say": "It takes many more years. Then, one button. One copy.",
+"gap": 0.3
+},
+{
+"id": "sum",
+"say": "Chester makes about two_hundred_million_dollars.",
+"gap": 0.25,
+"show": "Chester makes about $200~MILLION."
+},
+{
+"id": "end",
+"say": "And he gives most of it away. All he needed was one yes.",
+"gap": 0.4
+}
+]
+}

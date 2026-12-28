@@ -1,0 +1,81 @@
+{
+"title": "He Lost Everything. Then He Invented Instant Noodles",
+"voice": "am_michael",
+"speed": 1.12,
+"start": 0.08,
+"lines": [
+{
+"id": "hook",
+"say": "Ando went broke overnight. Then he sold four_billion_yen of noodles in a year.",
+"gap": 0.1,
+"show": "Ando went broke overnight. Then he sold ¥4~BILLION of noodles in a year."
+},
+{
+"id": "shed0",
+"say": "But first, he spent a year in a shed.",
+"gap": 0.3
+},
+{
+"id": "who",
+"say": "Ando runs a small bank for a friend. But it fails.",
+"gap": 0.3
+},
+{
+"id": "lost",
+"say": "Only one house is left.",
+"gap": 0.4
+},
+{
+"id": "line",
+"say": "He remembers a long line of people, waiting for hot noodles.",
+"gap": 0.3
+},
+{
+"id": "idea",
+"say": "So he wants noodles that only need hot water.",
+"gap": 0.3
+},
+{
+"id": "shed",
+"say": "He builds a shed. He sleeps four hours a night.",
+"gap": 0.3
+},
+{
+"id": "dry",
+"say": "But he can't dry the noodles. For months, he fails.",
+"gap": 0.45
+},
+{
+"id": "wife",
+"say": "Then he sees his wife frying food. Hot oil drives the water out.",
+"gap": 0.3
+},
+{
+"id": "oil",
+"say": "So he fries his noodles. They come out dry.",
+"gap": 0.35
+},
+{
+"id": "water",
+"say": "Add hot water. They are soft again.",
+"gap": 0.4
+},
+{
+"id": "age",
+"say": "He is forty-eight years old. People call them magic noodles.",
+"gap": 0.3,
+"show": "He is 48 years old. People call them magic noodles."
+},
+{
+"id": "sold",
+"say": "Five years later, they sell over four_billion_yen in one year.",
+"gap": 0.35,
+"show": "Five years later, they sell over ¥4~BILLION in one year."
+},
+{
+"id": "end",
+"say": "He said it is never too late. Even if you go broke overnight.",
+"gap": 0.35
+}
+]
+}

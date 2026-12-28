@@ -51,3 +51,6 @@ Many pages repeat the same news report, so two headlines are not always two inde
 - The car crash: not spoken, not shown.
 - What George paid for the coin, and what he told people about it: doubtful.
 - The "No Value" envelope: often told, not confirmed here.
+
+## Checked by reading the page (28 Dec)
+Wikipedia "1913 Liberty Head nickel", Walton specimen: returned to the heirs in 1963 as not genuine; over 40 years in a closet at the sister's home; July 2003 the four known coins on show, $1 million minimum offer for the fifth, compared with the other four and found genuine; sold April 2013 for $3,172,500. "Six experts, late at night" was cut from the voice.

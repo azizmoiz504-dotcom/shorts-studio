@@ -1,0 +1,76 @@
+{
+"title": "He Shined Shoes and Gave Away $200,000",
+"voice": "am_michael",
+"speed": 1.12,
+"start": 0.08,
+"lines": [
+{
+"id": "hook",
+"say": "Shoe by shoe, Albert gave away two_hundred_thousand_dollars.",
+"gap": 0.1,
+"show": "Shoe by shoe, Albert gave away $200,000."
+},
+{
+"id": "poor",
+"say": "But first, he only made about ten_thousand a year.",
+"gap": 0.3,
+"show": "But first, he only made about $10,000 a year."
+},
+{
+"id": "who",
+"say": "Albert shines shoes in a children's hospital. Three dollars a shine.",
+"gap": 0.25
+},
+{
+"id": "bus",
+"say": "He has no car. So he leaves before sunrise, and takes bus after bus.",
+"gap": 0.3
+},
+{
+"id": "kids",
+"say": "In this hospital, he sees sick kids. But some families cannot pay.",
+"gap": 0.3
+},
+{
+"id": "help",
+"say": "Albert wants to help. But he is not a doctor. He has a brush.",
+"gap": 0.6
+},
+{
+"id": "tip",
+"say": "Then a doctor pays him, and adds a little extra. A tip.",
+"gap": 0.35
+},
+{
+"id": "give",
+"say": "But Albert does not keep it. He gives it to the kids.",
+"gap": 0.3
+},
+{
+"id": "all",
+"say": "And the next tip. And the next. Every single one.",
+"gap": 0.35
+},
+{
+"id": "years",
+"say": "He does this for more than thirty years.",
+"gap": 0.55
+},
+{
+"id": "count",
+"say": "So how much is a pile of small tips?",
+"gap": 0.65
+},
+{
+"id": "sum",
+"say": "More than two_hundred_thousand_dollars.",
+"gap": 0.6,
+"show": "More than $200,000."
+},
+{
+"id": "end",
+"say": "Albert never got rich. But sick kids got care. Shoe by shoe.",
+"gap": 0.4
+}
+]
+}

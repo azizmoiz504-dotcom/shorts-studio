@@ -1,81 +1,81 @@
 {
-"title": "He Fought Ford for 12 Years Over a Wiper",
-"voice": "am_michael",
-"speed": 1.12,
-"start": 0.08,
-"lines": [
-{
-"id": "hook",
-"say": "This man got ten_million_dollars for a wiper that blinks.",
-"gap": 0.1,
-"show": "This man got $10~MILLION for a wiper that blinks."
-},
-{
-"id": "ford0",
-"say": "But first, he had to fight Ford for twelve years.",
-"gap": 0.3,
-"show": "But first, he had to fight Ford for 12 years."
-},
-{
-"id": "who",
-"say": "Robert has one bad eye. A champagne cork hit it on his wedding night.",
-"gap": 0.3
-},
-{
-"id": "rain",
-"say": "One day, he drives in the rain. The wipers never stop. So he can hardly see.",
-"gap": 0.3
-},
-{
-"id": "blink",
-"say": "But an eye blinks. Then it waits.",
-"gap": 0.3
-},
-{
-"id": "build",
-"say": "So he builds a wiper that does that. Wipe. Wait. Wipe.",
-"gap": 0.3
-},
-{
-"id": "show",
-"say": "He shows it to Ford. But he gets no deal.",
-"gap": 0.35
-},
-{
-"id": "later",
-"say": "Then Ford sells cars with wipers that wait. So Robert goes to court.",
-"gap": 0.3
-},
-{
-"id": "years",
-"say": "One year. Five years. Twelve years.",
-"gap": 0.5
-},
-{
-"id": "jury",
-"say": "Then a jury says Ford used his idea. But not on purpose.",
-"gap": 0.35
-},
-{
-"id": "pays",
-"say": "So Ford pays him ten_million_dollars.",
-"gap": 0.35,
-"show": "So Ford pays him $10~MILLION."
-},
-{
-"id": "next",
-"say": "Then he fights another car giant, as his own lawyer.",
-"gap": 0.3
-},
-{
-"id": "wins",
-"say": "And wins even more.",
-"gap": 0.5
-},
-{
-"id": "end",
-"say": "So next time it rains, watch. Wipe. Wait. Wipe.",
-"gap": 0.4
-}
-]
+ "title": "He Fought Ford for 12 Years Over a Wiper",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "start": 0.08,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "This man got ten_million_dollars for a wiper that waits.",
+   "gap": 0.1,
+   "show": "This man got $10~MILLION for a wiper that waits."
+  },
+  {
+   "id": "ford0",
+   "say": "But first, he had to fight Ford for twelve years.",
+   "gap": 0.3,
+   "show": "But first, he had to fight Ford for 12 years."
+  },
+  {
+   "id": "who",
+   "say": "Robert is a teacher, and he loves to build things.",
+   "gap": 0.3
+  },
+  {
+   "id": "rain",
+   "say": "One day, he drives in light rain. The wipers never stop. Back and forth. Back and forth.",
+   "gap": 0.3
+  },
+  {
+   "id": "blink",
+   "say": "It drives him crazy.",
+   "gap": 0.3
+  },
+  {
+   "id": "build",
+   "say": "So he builds a wiper that waits. Wipe. Wait. Wipe.",
+   "gap": 0.3
+  },
+  {
+   "id": "show",
+   "say": "He shows it to Ford. But he gets no deal.",
+   "gap": 0.35
+  },
+  {
+   "id": "later",
+   "say": "Then Ford sells cars with wipers that wait. So Robert goes to court.",
+   "gap": 0.3
+  },
+  {
+   "id": "years",
+   "say": "One year. Five years. Twelve years.",
+   "gap": 0.5
+  },
+  {
+   "id": "jury",
+   "say": "Then a jury says Ford used his idea. But not on purpose.",
+   "gap": 0.35
+  },
+  {
+   "id": "pays",
+   "say": "So Ford pays him ten_million_dollars.",
+   "gap": 0.35,
+   "show": "So Ford pays him $10~MILLION."
+  },
+  {
+   "id": "next",
+   "say": "Then he fights another car giant, as his own lawyer.",
+   "gap": 0.3
+  },
+  {
+   "id": "wins",
+   "say": "And wins even more.",
+   "gap": 0.5
+  },
+  {
+   "id": "end",
+   "say": "So next time it rains, watch. Wipe. Wait. Wipe.",
+   "gap": 0.4
+  }
+ ]
 }

@@ -1,0 +1,80 @@
+{
+"title": "He Hid $80,000 Under Oranges",
+"voice": "am_michael",
+"speed": 1.12,
+"start": 0.08,
+"lines": [
+{
+"id": "hook",
+"say": "Under these oranges, there is eighty_thousand_dollars.",
+"gap": 0.1,
+"show": "Under these oranges, there is $80,000."
+},
+{
+"id": "fire0",
+"say": "But first, the whole city was on fire.",
+"gap": 0.3
+},
+{
+"id": "who",
+"say": "Amadeo has a small bank, for people big banks ignore.",
+"gap": 0.25
+},
+{
+"id": "quake",
+"say": "In nineteen_oh_six, an earthquake throws him out of bed.",
+"gap": 0.3,
+"show": "In 1906, an earthquake throws him out of bed."
+},
+{
+"id": "run",
+"say": "So he rushes to the city. But the fire is coming for his bank.",
+"gap": 0.3
+},
+{
+"id": "load",
+"say": "He loads the money onto wagons. But thieves are out.",
+"gap": 0.3
+},
+{
+"id": "hide",
+"say": "So he hides it. Under oranges.",
+"gap": 0.35
+},
+{
+"id": "safe",
+"say": "He gets it home. For weeks, the money smells like oranges.",
+"gap": 0.35
+},
+{
+"id": "burn",
+"say": "But his bank burns down.",
+"gap": 0.25
+},
+{
+"id": "hot",
+"say": "Other banks have vaults too hot to open. Their money could burn.",
+"gap": 0.35
+},
+{
+"id": "plank",
+"say": "So Amadeo puts a plank on two barrels. That is his new bank.",
+"gap": 0.3
+},
+{
+"id": "lend",
+"say": "People lost their homes. He lends them money, on a handshake.",
+"gap": 0.35
+},
+{
+"id": "back",
+"say": "Later, he said every loan was paid back.",
+"gap": 0.3
+},
+{
+"id": "end",
+"say": "His little bank became one of the world's biggest. Saved by oranges.",
+"gap": 0.4
+}
+]
+}

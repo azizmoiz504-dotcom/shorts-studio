@@ -54,3 +54,6 @@ Many pages repeat the same news report, so two headlines are not always two inde
 - The $30 million offer he is said to have refused: disputed.
 - His family and health troubles: private, left out.
 - The word "stole": not used. No Ford logo or real car model in the pictures.
+
+## Checked by reading the page (28 Dec)
+Wikipedia "Robert Kearns": Ford case 1978-1990, jury $5.2M, Ford agreed to pay $10.2M; Chrysler case, mostly his own attorney, about $30M received by 1995. The champagne cork and eye-blink story was CUT: a journalist writes that Kearns himself called it "baloney". Art: ignore the cork and the eye in art.md; show him in his car in light rain instead.

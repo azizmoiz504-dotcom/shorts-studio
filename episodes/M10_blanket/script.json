@@ -1,0 +1,83 @@
+{
+"title": "Grandma's Cat Blanket Sold for $1.5 Million",
+"voice": "am_michael",
+"speed": 1.12,
+"start": 0.08,
+"lines": [
+{
+"id": "hook",
+"say": "Grandma used this blanket for her cat. It sold for one_point_five_million_dollars.",
+"gap": 0.1,
+"show": "Grandma used this blanket for her cat. It sold for $1.5~MILLION."
+},
+{
+"id": "ten0",
+"say": "But first, his mom said it was worth ten.",
+"gap": 0.3,
+"show": "But first, his mom said it was worth $10."
+},
+{
+"id": "who",
+"say": "Loren is a carpenter. But a car crash ends his work.",
+"gap": 0.25
+},
+{
+"id": "poor",
+"say": "Now he lives on two_hundred_dollars a month.",
+"gap": 0.35,
+"show": "Now he lives on $200 a month."
+},
+{
+"id": "tv",
+"say": "Then a man on TV shows an old striped blanket.",
+"gap": 0.25
+},
+{
+"id": "half",
+"say": "The expert says, up to half_a_million_dollars.",
+"gap": 0.35,
+"show": "The expert says, up to $500,000."
+},
+{
+"id": "match",
+"say": "So Loren holds his up to the screen. The lines almost match.",
+"gap": 0.4
+},
+{
+"id": "deal",
+"say": "So he shows it to dealers. But they send him away.",
+"gap": 0.35
+},
+{
+"id": "house",
+"say": "But one auction house looks closer.",
+"gap": 0.4
+},
+{
+"id": "rare",
+"say": "It is a Navajo chief's blanket. Very old. And very rare.",
+"gap": 0.35
+},
+{
+"id": "sale",
+"say": "So people start to bid. The price goes up. And up. And up.",
+"gap": 0.35
+},
+{
+"id": "cry",
+"say": "About a minute later, it is over. Loren starts to cry.",
+"gap": 0.5
+},
+{
+"id": "sold",
+"say": "One_point_five_million_dollars.",
+"gap": 0.45,
+"show": "$1.5~MILLION."
+},
+{
+"id": "end",
+"say": "His family never knew what they had. But maybe the cat did.",
+"gap": 0.4
+}
+]
+}
