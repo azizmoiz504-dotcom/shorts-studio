@@ -9,3 +9,6 @@ story/*.bin
 story/*.so
 __pycache__/
 *.pyc
+huss/ep*/*.wav
+huss/out/
+huss/ep*/out/

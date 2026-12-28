@@ -1,4 +1,3 @@
 # shorts-studio
-One new animated YouTube Short a day for the channel Imredguy. Niche since 28 Dec 2026: TRUE MONEY STORIES (motivation, frauds, blunders, lucky finds), 45-49 s, very simple and clear.
-Before doing ANY work here read PRODUCTION_BIBLE.md and BRIEF.md in full and follow them step by step.
-Quality bar: episodes/M01_mistakes. Animal stories (S00x), "What If" (00x), old/ and engine/ are retired: do not use them.
+YouTube Shorts for the channel Imredguy. Format since 28 Dec 2026: 3D BLOCKY STORY SHORTS ("in this town / huss huss huss" style), made fully in code with three.js. Everything lives in huss/.
+Read huss/README.md first and follow it. The money (M..), animal (S..), "What If" (00x) folders, story/, engine/, old/ and PRODUCTION_BIBLE.md / BRIEF.md are retired (only story/GeneralUser.sf2, story/score.py and story/sfx.py are still used by huss/sound.py).

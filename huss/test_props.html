@@ -1,0 +1,18 @@
+<!doctype html><body style="margin:0"><script type="importmap">{"imports":{"three":"/huss/node_modules/three/build/three.module.js","three/addons/":"/huss/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';import {makeProps} from './props.js';
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(540,540);document.body.append(r.domElement);
+r.toneMapping=T.ACESFilmicToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;
+const s=new T.Scene();s.background=new T.Color('#8fc6ee');s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.4;
+const K=new T.DirectionalLight('#fff0dc',2.9);K.castShadow=true;K.shadow.mapSize.set(1024,1024);K.shadow.normalBias=.03;K.shadow.radius=4;const R=new T.DirectionalLight('#a9c8ff',1.6);s.add(K,K.target,R,R.target);
+const F=new T.Mesh(new T.CircleGeometry(80,40),new T.MeshStandardMaterial({color:'#9ed67c',roughness:.9}));F.rotation.x=-Math.PI/2;F.receiveShadow=true;s.add(F);
+const cam=new T.PerspectiveCamera(32,1,.05,300);
+const P=window.P=makeProps();window.T=T;
+window.info=()=>Object.entries(P).map(([n,g])=>{const b=new T.Box3().setFromObject(g),z=b.getSize(new T.Vector3());let m=0,t=0;g.traverse(o=>{if(o.isMesh){m++;const q=o.geometry;t+=(q.index?q.index.count:q.attributes.position.count)/3}});return `${n} ${z.x.toFixed(2)}x${z.y.toFixed(2)}x${z.z.toFixed(2)} minY ${b.min.y.toFixed(2)} meshes ${m} tris ${t}`}).join('\n');
+// shot([[name,x,y,z,ry],...],{az,el,zoom,ty,floor})
+window.shot=(L,o={})=>{Object.values(P).forEach(g=>s.remove(g));const b=new T.Box3();for(const [n,x=0,y=0,z=0,ry=0] of L){const g=P[n];g.position.set(x,y,z);g.rotation.y=ry;s.add(g);g.updateMatrixWorld(true);b.expandByObject(g)}
+ const c=b.getCenter(new T.Vector3()),q=b.getBoundingSphere(new T.Sphere()).radius;if(o.look)c.set(...o.look);const az=o.az??.5,el=o.el??.22,d=(o.d??q/Math.sin(.279)*.92)/(o.zoom??1);
+ cam.position.set(c.x+Math.sin(az)*Math.cos(el)*d,c.y+Math.sin(el)*d,c.z+Math.cos(az)*Math.cos(el)*d);cam.lookAt(c);cam.near=d/50;cam.updateProjectionMatrix();F.visible=o.floor??true;
+ K.position.set(c.x+q*1.6,c.y+q*2.2,c.z+q*2);K.target.position.copy(c);const h=K.shadow.camera;h.left=h.bottom=-q*1.2;h.right=h.top=q*1.2;h.near=.01;h.far=q*8;h.updateProjectionMatrix();K.shadow.normalBias=q*.006;R.position.set(c.x-q*2,c.y+q*1.5,c.z-q*2);R.target.position.copy(c);r.render(s,cam)};
+shot([['bread']]);window.ok=1;
+</script>

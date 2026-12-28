@@ -1,0 +1,15 @@
+<!doctype html><body style="margin:0"><script type="importmap">{"imports":{"three":"/huss/node_modules/three/build/three.module.js","three/addons/":"/huss/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';import {makeCast,bake} from './cast.js';
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(540,960);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.body.append(r.domElement);
+const s=new T.Scene();s.background=new T.Color('#7fb4dc');s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.4;
+const f=new T.Mesh(new T.PlaneGeometry(60,60).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:'#8fae7a',roughness:.9}));f.receiveShadow=true;s.add(f);
+const k=new T.DirectionalLight('#fff0d8',3);k.position.set(5,11,9);k.castShadow=true;k.shadow.mapSize.set(2048,2048);k.shadow.radius=5;k.shadow.normalBias=.03;Object.assign(k.shadow.camera,{left:-11,right:11,top:11,bottom:-11,far:40});s.add(k);
+const b=new T.DirectionalLight('#5aa0ff',2.6);b.position.set(-6,6,-9);s.add(b);
+const C=makeCast(),all={...C};C.towns.forEach((t,i)=>all['t'+i]=t);delete all.towns;const cam=new T.PerspectiveCamera(30,540/960,.1,100);let baked=[];
+// show([[name,x,z,ry,poseFn]], [cam pos],[look], fov)
+window.show=(l,p,q,fov=30)=>{for(const n in all){all[n].reset();s.remove(all[n].root)}baked.forEach(g=>s.remove(g));baked=[];for(const[n,x=0,z=0,ry=0,fn]of l){const c=all[n];c.root.position.set(x,0,z);c.root.rotation.y=ry;fn?.(c);s.add(c.root)}cam.fov=fov;cam.position.set(...p);cam.lookAt(...q);cam.updateProjectionMatrix();r.render(s,cam)};
+window.stats=()=>Object.entries(all).map(([n,c])=>{c.reset();const b=new T.Box3().setFromObject(c.root);return`${n} meshes ${c.meshes} tris ${c.tris} h ${b.max.y.toFixed(2)} min ${b.min.y.toFixed(3)}`}).join('\n');
+window.all=all;window.bakeShow=(n,x)=>{const g=bake(all[n]);g.position.x=x;s.add(g);baked.push(g);r.render(s,cam)};
+show([['knight']],[0,4,14],[0,2.6,0]);window.ok=true;
+</script></body>
