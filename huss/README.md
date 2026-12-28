@@ -8,3 +8,9 @@ Owner's taste: like instagram goon.shorts (smooth 3D, blurred background, big fa
 4. Look: python3 -m http.server 8123 in the repo root; python3 film.py epN sheet t0,t1,.. OUT.jpg cols width scale. Look at the start and end of every shot, fix, look again.
 5. Sound: from sound import make; make(times, words, end, 'mix.wav', voice_wav='epN/voice.wav')
 6. Render: python3 film.py epN part f0 f1 OUT.mp4 (about 1.3-1.8 s a frame, do it in pieces under 9 minutes), join with ffmpeg concat -c copy, add mix.wav.
+
+# STYLE 2 (28 Dec, the owner's favourite: youtube.com/@CahbooYT) - use this one
+Study of that channel: "They Called My Sword The Ugliest" 4.4M, "They Thought My Magic Was Weak" 1.2M, "Dungeon Master" PT4 883K, "They Thought My Fireball Was Small" 756K; its old "What If / How To" videos only a few thousand. Length 2:30.
+Formula: world rule in line 1 -> hero gets the worst result, everybody laughs -> bully humiliates him -> alone at night he finds something strange -> public test, bully gets "best result ever" -> hero's turn, NOTHING happens, laughing, then the reveal, silence -> bully refuses, attacks -> scary last reveal -> part 2.
+Told in plain past tense, about 3.4 words a second, no gaps, no forced jokes, one small word at a time as caption.
+Files: cast2.js, sets2.js, fx2.js, CONTRACT2.md, ep2/ (script, shots, cues.json). Voice Liam (TX3LPaxmHKxFdv7VOQHJ). Render scale .75, about 1.7 s a frame.

@@ -1,0 +1,20 @@
+<!doctype html><body style="margin:0;background:#000"><script type="importmap">{"imports":{"three":"/huss/node_modules/three/build/three.module.js","three/addons/":"/huss/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// test page for cast2.js:  ?only=hero,kael&w=540&h=960   then show([[name,x,z,ry,poseFn]...],[cam],[look],fov) ; sheet([[...show args]...],cols)
+import * as T from 'three';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const Q=new URLSearchParams(location.search),W=+(Q.get('w')||540),H=+(Q.get('h')||960);const {makeCast2}=await import('./cast2.js?'+Date.now());
+const out=document.createElement('canvas');out.width=W;out.height=H;document.body.append(out);const og=out.getContext('2d');
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;
+const s=new T.Scene();s.background=new T.Color('#171a26');s.fog=new T.Fog('#171a26',16,48);s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.22;
+const f=new T.Mesh(new T.PlaneGeometry(80,80).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:'#4a4238',roughness:.95}));f.receiveShadow=true;s.add(f);
+const wl=new T.Mesh(new T.PlaneGeometry(80,30),new T.MeshStandardMaterial({color:'#3a3040',roughness:1}));wl.position.set(0,10,-14);s.add(wl);
+const k=new T.DirectionalLight('#ffd9a8',3.6);k.position.set(6,10,9);k.castShadow=true;k.shadow.mapSize.set(2048,2048);k.shadow.radius=5;k.shadow.normalBias=.03;k.shadow.bias=-.0004;Object.assign(k.shadow.camera,{left:-9,right:9,top:9,bottom:-9,far:40});s.add(k);
+const b=new T.DirectionalLight('#7aa4ff',3.2);b.position.set(-7,7,-9);s.add(b);s.add(new T.HemisphereLight('#93a4d8','#4a3426',.55));const fr=new T.DirectionalLight('#ffe6d0',.5);fr.position.set(-2,4,12);s.add(fr);
+const t0=performance.now(),C=makeCast2(Q.get('only')?.split(',')),all={...C};C.crowd.forEach((c,i)=>all['c'+i]=c);delete all.crowd;window.tBuild=performance.now()-t0;const cam=new T.PerspectiveCamera(30,W/H,.1,100);
+const snap=(l,p,q,fov=30)=>{for(const n in all){all[n].reset();s.remove(all[n].root)}for(const[n,x=0,z=0,ry=0,fn]of l){const c=all[n];c.root.position.set(x,0,z);c.root.rotation.y=ry;fn?.(c);s.add(c.root)}cam.fov=fov;cam.position.set(...p);cam.lookAt(...q);cam.updateProjectionMatrix();r.render(s,cam)};
+window.show=(...a)=>{snap(...a);og.drawImage(r.domElement,0,0)};
+window.sheet=(L,cols)=>{out.width=cols*W;out.height=Math.ceil(L.length/cols)*H;L.forEach((a,i)=>{snap(...a);og.drawImage(r.domElement,i%cols*W,(i/cols|0)*H)})};
+window.atlas=n=>{const i=all[n].mat.map.image,z=1600/i.width;out.width=1600;out.height=i.height*z;og.drawImage(i,0,0,1600,i.height*z)};
+window.stats=()=>'build ms '+tBuild.toFixed(0)+'\n'+Object.entries(all).map(([n,c])=>{c.reset();const b=new T.Box3().setFromObject(c.head.getObjectByName('skull')),d=new T.Box3().setFromObject(c.root);return`${n} meshes ${c.meshes} tris ${c.tris} head top ${b.max.y.toFixed(2)} hair top ${d.max.y.toFixed(2)} min ${d.min.y.toFixed(3)} width ${(d.max.x-d.min.x).toFixed(2)} atlas ${c.mat.map.image.width}x${c.mat.map.image.height}`}).join('\n');
+window.all=all;window.C=C;window.ok=true;
+</script></body>

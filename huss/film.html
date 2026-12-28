@@ -1,8 +1,8 @@
-<!doctype html><meta charset=utf8><style>@font-face{font-family:Cap;src:url(/fonts/Montserrat.ttf);font-weight:100 900}body{margin:0;background:#000}</style>
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Cap;src:url(/fonts/Montserrat.ttf);font-weight:100 900}@font-face{font-family:Nun;src:url(/fonts/Nunito900.woff2);font-weight:200 1000}body{margin:0;background:#000}</style>
 <script type="importmap">{"imports":{"three":"/huss/node_modules/three/build/three.module.js","three/addons/":"/huss/node_modules/three/examples/jsm/"}}</script>
 <script type="module">
 import {Stage} from './core.js';
-const q=new URLSearchParams(location.search),ep=q.get('ep')||'ep1',sc=+(q.get('s')||1);await document.fonts.load('900 100px Cap');
+const q=new URLSearchParams(location.search),ep=q.get('ep')||'ep1',sc=+(q.get('s')||1);await document.fonts.load('900 100px Cap');await document.fonts.load('900 100px Nun');
 const J=f=>fetch(`${ep}/${f}.json?`+Date.now()).then(r=>r.json()),[times,words,end]=await Promise.all(['times','words','end'].map(J));
 const {makeFilm}=await import(`./${ep}/shots.js?`+Date.now());const st=new Stage(1080,1920,sc);
 const film=makeFilm(st,times,words,end.end);window.END=end.end;window.frame=t=>{film(t);return 1};window.jpg=(t,q=.93)=>{film(t);return st.cv.toDataURL('image/jpeg',q)};

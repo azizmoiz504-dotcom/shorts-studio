@@ -2,7 +2,8 @@
 Aligns the ElevenLabs take word by word (pocketsphinx), speeds it up without changing pitch, trims long pauses to at most .28 s. EST = no audio, estimated times only."""
 import sys,json,re,os,subprocess,numpy as np,soundfile as sf
 ep,sp,raw=sys.argv[1:4];tempo=float(sys.argv[4]) if len(sys.argv)>4 else 1.35;os.makedirs(ep,exist_ok=True);S=json.load(open(sp))
-GAP=dict(sil=1.0,thep=.45,hisguy=.6,guard=.12,me=.2,so=.15,h1=.15,look=.5,f1=.35,f2=.7,cry=.7,winr=.45,three=.3,laugh=.35,kin=.35,still=.2,grd=.25)
+GAP2=dict(cm=.3,thats=.25,yes=.45,frank=.4,name=.3,quiet=.5,always=.3,cup=.35,tower=.25,tired=.3,nobody=.55,best=.25,finger=.35,nothing=.9,did=.35,half=.45,slide=.6,silent=.6,cheat=.2,throw=.3,still=.35,miss=.55,far=.35,heavy=.5,moon=.6,laugh1=.3,srank=.3,house1=.2,drop=.35,strange=.3,soup=.35)
+GAP=GAP2 if 'ep2' in ep else dict(sil=1.0,thep=.45,hisguy=.6,guard=.12,me=.2,so=.15,h1=.15,look=.5,f1=.35,f2=.7,cry=.7,winr=.45,three=.3,laugh=.35,kin=.35,still=.2,grd=.25)
 # the chant, measured on the original meme: two quick triplets, breathy, one 'huss' every .2 s
 CH=[0,.215,.415,1.0,1.21,1.41];CL=.19;isH=lambda i:re.match(r'h\d$',i)
 def chant_words(t):return [['Huss!',round(t+c,3),round(t+c+CL,3)] for c in CH]

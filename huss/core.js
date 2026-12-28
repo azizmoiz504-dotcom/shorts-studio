@@ -32,11 +32,16 @@ export class Stage{
    sunset:[0xffb070,3.4,[-9,8,8],0xff7ab0,1.6,0xffc4a8,0x7a5a7a,1.0,.38,1.0,0xffb08a,36,120],
    night:[0x8fb0ff,1.6,[-6,13,8],0x6f8cff,2.6,0x4a60b8,0x34284a,.7,.13,1.0,0x1a2450,34,120],
    hall:[0xffe2b0,2.6,[5,14,9],0xc08cff,1.8,0xffd0b0,0x7a4a5a,.95,.24,1.0,0x7a4a6a,40,120],
+   hall2:[0xffd9a0,2.5,[8,12,7],0x8fa4ff,1.3,0x7f93cc,0x3a2c28,1.0,.2,1.18,0x1a1822,45,150],
+   night2:[0x8aa6ff,1.7,[-6,12,8],0x6a88ff,.9,0x3a4a80,0x1c1a22,1.0,.14,1.2,0x101634,45,170],
+   gold2:[0xffb468,3.4,[-5,9,10],0xff9a70,1.1,0xffceaa,0x4a3a3a,.85,.22,1.0,0xcf9a78,55,220],
+   attic:[0x86a4ff,.8,[-5,12,8],0x6a88ff,.7,0x4a3c50,0x20160f,1.0,.12,1.25,0x0c0a12,40,120],
+   warm:[0xffc68a,2.1,[5,12,9],0xff9a60,.9,0xb08a70,0x3a2418,.9,.18,1.15,0x1c120c,40,120],
    dark:[0xaec2ff,2.2,[-4,10,9],0x5a78ff,2.4,0x303a70,0x201828,.6,.15,1.0,0x0c1030,24,90]}[look],k=this.key,f=new T.Vector3(...focus);
   k.color.set(L[0]);k.intensity=L[1]*(o.key??1);k.position.set(...(o.dir??L[2])).normalize().multiplyScalar(40).add(f);k.target.position.copy(f);const s=k.shadow.camera;s.left=s.bottom=-size;s.right=s.top=size;s.near=5;s.far=90;s.updateProjectionMatrix();
   this.rim.color.set(L[3]);this.rim.intensity=L[4]*(o.rim??1);this.rim.position.copy(f).add(new T.Vector3(-(o.dir??L[2])[0]*2,9,-14));this.rim.target.position.copy(f);
   this.fill.color.set(L[5]);this.fill.groundColor.set(L[6]);this.fill.intensity=L[7]*(o.fill??1);this.scene.environmentIntensity=L[8];this.r.toneMappingExposure=L[9]*(o.exp??1);
-  this.scene.fog=new T.Fog(o.fog??L[10],L[11],L[12]);this.pt.intensity=o.pt??0;if(o.ptPos)this.pt.position.set(...o.ptPos);this.pt.color.set(o.ptCol??0xffa050);this.look=look;this.front.intensity=({day:.35,sunset:.6,night:.95,hall:.75,dark:.6}[look])*(o.front??1);
+  this.scene.fog=new T.Fog(o.fog??L[10],L[11],L[12]);this.pt.intensity=o.pt??0;if(o.ptPos)this.pt.position.set(...o.ptPos);this.pt.color.set(o.ptCol??0xffa050);this.look=look;this.front.intensity=({day:.35,sunset:.6,night:.95,hall:.75,dark:.6,hall2:.6,night2:.55,gold2:.4,attic:.35,warm:.5}[look]??.6)*(o.front??1);
  }
  // camera with a tiny hand-held drift; shake in units; roll in radians
  view(t,p,q,fov=34,{shake=0,roll=0,drift=.05}={}){
@@ -54,6 +59,8 @@ export class Stage{
   if(!txt)return;const g=this.g;g.save();g.font=`900 ${size}px Cap`;let w=g.measureText(txt).width,k=Math.min(1,940/w)*(age<.12?lerp(.72,1.06,ease(age/.12)):lerp(1.06,1,ease((age-.12)/.1)));
   g.translate(this.W/2,y);g.scale(k,k);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.strokeStyle='#0b0713';g.lineWidth=size*.24;g.strokeText(txt,0,6);g.strokeText(txt,0,0);g.fillStyle=color;g.fillText(txt,0,0);g.restore();
  }
+ // small rounded word, exactly one at a time (style 2)
+ cap(txt,age,{y=1330,size=74,color='#fff'}={}){if(!txt)return;const g=this.g,k=age<.07?lerp(.8,1,ease(age/.07)):1;g.save();g.font=`900 ${size}px Nun`;const w=g.measureText(txt).width;g.translate(this.W/2,y);g.scale(Math.min(1,900/w)*k,Math.min(1,900/w)*k);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=16;g.shadowOffsetY=5;g.strokeStyle='#0a0810';g.lineWidth=size*.2;g.strokeText(txt,0,0);g.shadowColor='transparent';g.fillStyle=color;g.fillText(txt,0,0);g.restore()}
  // giant chant word
  huss(age,i,t){const g=this.g,s=i%2?1:-1,k=lerp(1.28,1,ease(age/.1))*(1+.03*Math.sin(t*50)*Math.exp(-age*6));g.save();g.translate(540+s*22,[1440,1500,1465][i%3]);g.rotate(s*.09);g.scale(k,k);g.font='900 262px Cap';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
   g.strokeStyle='#0b0713';g.lineWidth=64;g.strokeText('HUSS!',10,16);g.strokeStyle='#fff';g.lineWidth=35;g.strokeText('HUSS!',0,0);const q=g.createLinearGradient(0,-130,0,130);q.addColorStop(0,'#ffdf3a');q.addColorStop(.52,'#ff7a1a');q.addColorStop(1,'#ff2d3d');g.fillStyle=q;g.fillText('HUSS!',0,0);g.restore()}
