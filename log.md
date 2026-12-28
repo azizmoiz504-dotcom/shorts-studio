@@ -9,6 +9,6 @@
 | 006 | 2026-11-17 | What If You Could See Like a Bee? 🐝 | https://youtube.com/shorts/2MoC4R84I34 | PUBLISHED |
 | S001 | 2026-12-27 | The Monster That Lives in Your Phone 👾 | https://youtube.com/shorts/IIk6hO0VsOw | HIDDEN (private) 28 Dec, owner wants it deleted |
 | S002 | 2026-12-28 | The Frog That Dies Every Winter 🐸❄️ | https://youtube.com/shorts/rCdqEavW4ZM | HIDDEN (private) 28 Dec, owner wants it deleted, never went public |
-| M01 | 2026-12-28 | typing mistakes, $47M | - | IN PROGRESS |
+| M01 | 2026-12-28 | Her Typing Mistakes Made Her $47 Million 💰 | https://youtube.com/shorts/dinQjqUWbVA | SCHEDULED 28 Dec 22:00 |
 | M02 | 2026-12-29 | dirt, $200M | - | IN PROGRESS |
 | M03 | 2026-12-30 | $80 left | - | IN PROGRESS |
