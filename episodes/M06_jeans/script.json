@@ -1,0 +1,83 @@
+{
+"title": "He Had 2 Pairs of Jeans and a $3 Million Secret",
+"voice": "am_michael",
+"speed": 1.12,
+"start": 0.08,
+"lines": [
+{
+"id": "hook",
+"say": "This man had two pairs of jeans. And almost three_million_dollars.",
+"gap": 0.1,
+"show": "This man had two pairs of jeans. And almost $3~MILLION."
+},
+{
+"id": "secret0",
+"say": "But first, nobody knew.",
+"gap": 0.35
+},
+{
+"id": "who",
+"say": "Dale is a carpenter in Iowa. He works at one place for sixty-seven years.",
+"gap": 0.25,
+"show": "Dale is a carpenter in Iowa. He works at one place for 67 years."
+},
+{
+"id": "jeans",
+"say": "One pair is for work. The other is for church.",
+"gap": 0.3
+},
+{
+"id": "truck",
+"say": "He drives a rusty old truck. He has no wife, and no kids.",
+"gap": 0.3
+},
+{
+"id": "want",
+"say": "He never went to college. But he wants other kids to go.",
+"gap": 0.3
+},
+{
+"id": "lawyer",
+"say": "So one day, he sees his lawyer. He wants to help.",
+"gap": 0.25
+},
+{
+"id": "ask",
+"say": "The lawyer asks, how much do you have?",
+"gap": 0.5
+},
+{
+"id": "tell",
+"say": "Dale says, almost three_million_dollars.",
+"gap": 0.45,
+"show": "Dale says, almost $3~MILLION."
+},
+{
+"id": "chair",
+"say": "The lawyer nearly falls off his chair.",
+"gap": 0.4
+},
+{
+"id": "dies",
+"say": "In time, Dale dies. But his money goes to work.",
+"gap": 0.35
+},
+{
+"id": "count",
+"say": "It sends one stranger to college. Then ten. Then thirty-three.",
+"gap": 0.35,
+"show": "It sends one stranger to college. Then ten. Then 33."
+},
+{
+"id": "meet",
+"say": "They never got to meet him. But they call themselves Dale's kids.",
+"gap": 0.5
+},
+{
+"id": "end",
+"say": "So he had thirty-three kids. And two pairs of jeans.",
+"gap": 0.4,
+"show": "So he had 33 kids. And two pairs of jeans."
+}
+]
+}

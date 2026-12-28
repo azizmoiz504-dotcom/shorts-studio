@@ -1,0 +1,81 @@
+{
+"title": "He Lost a Hammer. They Found £1.75 Million",
+"voice": "am_michael",
+"speed": 1.12,
+"start": 0.08,
+"lines": [
+{
+"id": "hook",
+"say": "This lost hammer made two friends one_point_seven_five_million_pounds.",
+"gap": 0.1,
+"show": "This lost hammer made two friends £1.75~MILLION."
+},
+{
+"id": "stop0",
+"say": "But first, one of them had to stop digging.",
+"gap": 0.3
+},
+{
+"id": "who",
+"say": "Peter is a farmer. He loses his hammer in a field.",
+"gap": 0.25
+},
+{
+"id": "eric",
+"say": "So he asks his friend Eric, who has a metal detector.",
+"gap": 0.25
+},
+{
+"id": "walk",
+"say": "Eric walks up. And down. Then, beep.",
+"gap": 0.35
+},
+{
+"id": "dig",
+"say": "He digs. But it is not the hammer.",
+"gap": 0.3
+},
+{
+"id": "gold",
+"say": "It is a silver spoon. Then a coin. Then gold.",
+"gap": 0.4
+},
+{
+"id": "choice",
+"say": "Eric could fill his pockets. But he stops, and calls for help.",
+"gap": 0.4
+},
+{
+"id": "experts",
+"say": "So experts dig up the rest. Almost fifteen_thousand Roman coins.",
+"gap": 0.25,
+"show": "So experts dig up the rest. Almost 15,000 Roman coins."
+},
+{
+"id": "pepper",
+"say": "Gold chains. Even a tiny silver lady, made for pepper.",
+"gap": 0.3
+},
+{
+"id": "reward",
+"say": "A museum wants it. So Eric gets a reward. One_point_seven_five_million_pounds.",
+"gap": 0.35,
+"show": "A museum wants it. So Eric gets a reward. £1.75~MILLION."
+},
+{
+"id": "share",
+"say": "And he shares it with Peter.",
+"gap": 0.6
+},
+{
+"id": "found",
+"say": "But what about the hammer? They found that too.",
+"gap": 0.3
+},
+{
+"id": "end",
+"say": "Now it is in the museum, with the gold.",
+"gap": 0.4
+}
+]
+}
