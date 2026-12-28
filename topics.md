@@ -3,7 +3,7 @@ Verify every fact with two good sources first; the lines below are ideas from me
 Kinds: RICHES (r), FRAUD (f), BLUNDER (b), LUCKY FIND (l), REFUSAL / QUIET MILLIONAIRE (q), FIGHT (g)
 - [x] M01 r the typist whose mistakes made $47 million
 - [x] M02 r the man who sold dirt for $200 million
-- [ ] M03 g the president with $80 left who wrote against death
+- [x] M03 g the president with $80 left who wrote against death
 - [ ] M04 l the coin experts called fake (Walton nickel)
 - [ ] M05 l looked for a hammer, found Roman gold (Hoxne)
 - [ ] M06 q two pairs of jeans, three million dollars (Dale Schroeder)
