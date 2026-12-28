@@ -1,0 +1,81 @@
+{
+"title": "Her Typing Mistakes Made Her $47 Million",
+"voice": "am_michael",
+"speed": 1.12,
+"start": 0.08,
+"lines": [
+{
+"id": "hook",
+"say": "This woman made forty-seven_million_dollars from her mistakes.",
+"gap": 0.1,
+"show": "This woman made $47~MILLION from her mistakes."
+},
+{
+"id": "fired0",
+"say": "But first, they got her fired.",
+"gap": 0.3
+},
+{
+"id": "who",
+"say": "Bette is a single mom, a secretary, and terrible at typing.",
+"gap": 0.2
+},
+{
+"id": "page",
+"say": "One wrong letter, and she types the whole page again.",
+"gap": 0.35
+},
+{
+"id": "painter",
+"say": "One day, she sees a man painting a window. He messes up. And just paints over it.",
+"gap": 0.35
+},
+{
+"id": "idea",
+"say": "So she puts white paint in a nail polish bottle, and sneaks it into work.",
+"gap": 0.2
+},
+{
+"id": "works",
+"say": "And it works.",
+"gap": 0.3
+},
+{
+"id": "want",
+"say": "Now the other secretaries want one. So every night, she makes more in her kitchen.",
+"gap": 0.3
+},
+{
+"id": "oops",
+"say": "But then, one more mistake. She signs a bank letter with the name of her own company.",
+"gap": 0.3
+},
+{
+"id": "fired",
+"say": "And they fire her.",
+"gap": 0.6
+},
+{
+"id": "all",
+"say": "Now she has no job. Just the bottles. So she goes all in.",
+"gap": 0.25
+},
+{
+"id": "grow",
+"say": "Years later, she sells twenty-five_million bottles a year.",
+"gap": 0.2,
+"show": "Years later, she sells 25~MILLION bottles a year."
+},
+{
+"id": "sold",
+"say": "Then a giant company buys it. For forty-seven_million_dollars.",
+"gap": 0.35,
+"show": "Then a giant company buys it. For $47~MILLION."
+},
+{
+"id": "end",
+"say": "She never got good at typing. She got rich fixing it.",
+"gap": 0.4
+}
+]
+}

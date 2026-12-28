@@ -1,0 +1,75 @@
+{
+"title": "He Had $80 Left and Was Dying",
+"voice": "am_michael",
+"speed": 1.12,
+"start": 0.08,
+"lines": [
+{
+"id": "hook",
+"say": "This man was president of the United States. Now he has eighty_dollars left.",
+"gap": 0.1,
+"show": "This man was president of the United States. Now he has $80 left."
+},
+{
+"id": "dying0",
+"say": "And he is about to find out he is dying.",
+"gap": 0.3
+},
+{
+"id": "who",
+"say": "His name is Ulysses Grant. He trusted the wrong man with all his money.",
+"gap": 0.25
+},
+{
+"id": "gone",
+"say": "One morning, that man is gone. And so is the money.",
+"gap": 0.35
+},
+{
+"id": "throat",
+"say": "Then his throat starts to hurt. The doctor looks. It is cancer.",
+"gap": 0.5
+},
+{
+"id": "fear",
+"say": "Now he is scared of one thing. When he dies, his wife Julia will have nothing.",
+"gap": 0.35
+},
+{
+"id": "plan",
+"say": "So he starts a book about his life. But he has to finish it before he dies.",
+"gap": 0.3
+},
+{
+"id": "write",
+"say": "So he writes. Every day. When it hurts to eat, he writes. When he can't speak, he writes.",
+"gap": 0.35
+},
+{
+"id": "last",
+"say": "Almost a year later, he writes the last page.",
+"gap": 0.5
+},
+{
+"id": "dies",
+"say": "Days later, he is gone.",
+"gap": 0.9
+},
+{
+"id": "sells",
+"say": "But the book sells everywhere. And Julia gets a check.",
+"gap": 0.25
+},
+{
+"id": "sum",
+"say": "Four_hundred_and_fifty_thousand_dollars. More than ten_million today.",
+"gap": 0.4,
+"show": "$450,000. More than $10~MILLION today."
+},
+{
+"id": "end",
+"say": "He never got to see it. But she was safe.",
+"gap": 0.5
+}
+]
+}

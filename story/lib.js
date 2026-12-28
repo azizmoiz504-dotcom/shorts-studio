@@ -2,6 +2,7 @@ const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
 const F = __dirname + '/../node_modules/@fontsource/poppins/files/poppins-latin-';
 GlobalFonts.registerFromPath(F + '600-normal.woff2', 'P6');
 GlobalFonts.registerFromPath(F + '700-normal.woff2', 'P7');
+GlobalFonts.registerFromPath(F + '900-normal.woff2', 'P8');
 const W = 1080, H = 1920, PI = Math.PI, TAU = PI * 2;
 const { sin, cos, abs, max, min, pow, floor, sqrt, exp } = Math;
 const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;

@@ -1,0 +1,76 @@
+{
+"title": "He Sold Dirt for $200 Million",
+"voice": "am_michael",
+"speed": 1.12,
+"start": 0.08,
+"lines": [
+{
+"id": "hook",
+"say": "This man sold dirt for two_hundred_million_dollars.",
+"gap": 0.1,
+"show": "This man sold dirt for $200~MILLION."
+},
+{
+"id": "no0",
+"say": "But the first shop said nobody would ever buy it.",
+"gap": 0.3
+},
+{
+"id": "who",
+"say": "This is Ed. He sells dry clay to factories.",
+"gap": 0.25
+},
+{
+"id": "neigh",
+"say": "One day, his neighbor knocks. Her cat uses a box of ashes. Now there are black paw prints everywhere.",
+"gap": 0.25
+},
+{
+"id": "sand",
+"say": "She asks for sand. But Ed only has clay. So he gives her a bag.",
+"gap": 0.3
+},
+{
+"id": "back",
+"say": "Days later, she is back. She wants more.",
+"gap": 0.3
+},
+{
+"id": "bags",
+"say": "So Ed fills ten bags, and takes them to a pet shop. Sixty-five_cents each.",
+"gap": 0.25,
+"show": "So Ed fills ten bags, and takes them to a pet shop. 65~CENTS each."
+},
+{
+"id": "who2",
+"say": "But the owner says no. Sand is almost free. Who would pay for dirt?",
+"gap": 0.35
+},
+{
+"id": "free",
+"say": "So Ed says, fine. Give it away.",
+"gap": 0.55
+},
+{
+"id": "return",
+"say": "And people take it. Then they come back. With money.",
+"gap": 0.3
+},
+{
+"id": "road",
+"say": "So Ed fills his car, and drives from town to town.",
+"gap": 0.25
+},
+{
+"id": "sold",
+"say": "Years later, he sells his company. For two_hundred_million_dollars.",
+"gap": 0.35,
+"show": "Years later, he sells his company. For $200~MILLION."
+},
+{
+"id": "end",
+"say": "He never argued. He just let them try it.",
+"gap": 0.4
+}
+]
+}
