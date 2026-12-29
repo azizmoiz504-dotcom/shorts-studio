@@ -1,7 +1,7 @@
 """python3 voice.py EP_DIR SCRIPT.json RAW.mp3|EST [speed] [HUSS.mp3]  -> EP/voice.wav, times.json {id:[s,e]}, words.json {id:[[word,s,e],..]}
 Aligns the ElevenLabs take word by word (pocketsphinx), speeds it up without changing pitch, trims long pauses to at most .28 s. EST = no audio, estimated times only."""
 import sys,json,re,os,subprocess,numpy as np,soundfile as sf
-ep,sp,raw=sys.argv[1:4];tempo=float(sys.argv[4]) if len(sys.argv)>4 else 1.35;os.makedirs(ep,exist_ok=True);S=json.load(open(sp))
+ep,sp,raw=sys.argv[1:4];tempo=sys.argv[4] if len(sys.argv)>4 else '1.35';os.makedirs(ep,exist_ok=True);S=json.load(open(sp))
 GAP2=dict(cm=.3,thats=.25,yes=.45,frank=.4,name=.3,quiet=.5,always=.3,cup=.35,tower=.25,tired=.3,nobody=.55,best=.25,finger=.35,nothing=.9,did=.35,half=.45,slide=.6,silent=.6,cheat=.2,throw=.3,still=.35,miss=.55,far=.35,heavy=.5,moon=.6,laugh1=.3,srank=.3,house1=.2,drop=.35,strange=.3,soup=.35)
 GAP=GAP2 if 'ep2' in ep else dict(sil=1.0,thep=.45,hisguy=.6,guard=.12,me=.2,so=.15,h1=.15,look=.5,f1=.35,f2=.7,cry=.7,winr=.45,three=.3,laugh=.35,kin=.35,still=.2,grd=.25)
 # the chant, measured on the original meme: two quick triplets, breathy, one 'huss' every .2 s
@@ -18,7 +18,12 @@ if raw=='EST':
             d=(.42 if cl(w)=='huss' else .10+.026*len(cl(w)));o.append([w,round(t,3),round(t+d,3)]);t+=d
         W[s['id']]=o;T[s['id']]=[o[0][1],o[-1][2]];t+=GAP.get(s['id'],.13)
     json.dump(T,open(ep+'/times.json','w'));json.dump(W,open(ep+'/words.json','w'));json.dump(dict(end=round(t+1.6,2)),open(ep+'/end.json','w'));print('END',t+1.6);sys.exit()
-subprocess.run(['ffmpeg','-y','-loglevel','error','-i',raw,'-af',f'highpass=f=60,aresample=48000,asetrate={int(48000*tempo)},aresample=48000','-ac','1','-ar','48000',ep+'/raw.wav'],check=True)
+if tempo=='auto': # aim: 4.1 spoken words a second without the pauses; at most 10% of it as pitch, the rest as pure speed
+    r=subprocess.run(['ffmpeg','-i',raw,'-af','silencedetect=n=-38dB:d=0.18','-f','null','-'],capture_output=True,text=True).stderr
+    sil=sum(float(v) for v in re.findall(r'silence_duration: ([\d.]+)',r));dur=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',raw],capture_output=True,text=True).stdout)
+    wps=sum(len(q['say'].split()) for q in S)/(dur-sil);tempo=min(1.45,max(1.0,4.1/wps));print('natural words/s',round(wps,2),'speed',round(tempo,3))
+tempo=float(tempo);PI_=min(tempo,1.10) if 'ep2' in ep or sys.argv[4:5]==['auto'] else tempo
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i',raw,'-af',f'highpass=f=60,aresample=48000,asetrate={int(48000*PI_)},aresample=48000,atempo={tempo/PI_}','-ac','1','-ar','48000',ep+'/raw.wav'],check=True)
 subprocess.run(['ffmpeg','-y','-loglevel','error','-i',ep+'/raw.wav','-ar','16000',ep+'/r16.wav'],check=True)
 from pocketsphinx import Decoder
 x16,_=sf.read(ep+'/r16.wav');x,_=sf.read(ep+'/raw.wav')

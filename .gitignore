@@ -12,3 +12,5 @@ __pycache__/
 huss/ep*/*.wav
 huss/out/
 huss/ep*/out/
+huss/ep*/raw*
+huss/ep*/out/
