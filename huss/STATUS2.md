@@ -1,2 +1,8 @@
 29 Dec 2026: ep2 is ready except voice, render, upload. All older videos are private on the channel; nothing is scheduled. Daily tasks for money/animals/what-if are off for good.
 ElevenLabs take for ep2 (paid already, voice Liam): connector tool creative_get_generations, flow_id Dd7U56K4PCV5vNsXgUHn, generation_id d5xGSh59Vd5Sl5jJ7aIJ -> full_res_url (host elevenlabsusercontent.com). About 1,870 free credits left until late January.
+
+## 29 Dec 2026, 17:40 run: STOPPED, PENDING_VOICE (nothing rendered, nothing uploaded, nothing scheduled)
+- setup.sh works. The ElevenLabs take still exists (status completed, fresh link given), but the download was refused: the session's network settings do not allow elevenlabsusercontent.com.
+- Free voice could not be set up: huggingface.co (VoxCPM2 model files) is refused too. Also refused: modelscope.cn, download.pytorch.org. pypi.org works. github.com/debpalash/VoiceStudio is not attached to the scheduled run (its web/API page is refused, although git ls-remote answered). VOICE.md does not exist yet, the VoxCPM2 license was not checked.
+- Owner must do: claude.ai > Settings > Capabilities > allowed domains: elevenlabsusercontent.com, huggingface.co and *.hf.co (big model files usually come from there; not tested).
+- Next, once allowed: curl the full_res_url to huss/ep2/raw.mp3 (do NOT generate again), then DAILY.md from step 2, upload "They Laughed At My 1 cm Power 😑", scheduled at 22:00 Dubai on the first free day. Then the VoiceStudio step.
