@@ -6,3 +6,7 @@ ElevenLabs take for ep2 (paid already, voice Liam): connector tool creative_get_
 - Free voice could not be set up: huggingface.co (VoxCPM2 model files) is refused too. Also refused: modelscope.cn, download.pytorch.org. pypi.org works. github.com/debpalash/VoiceStudio is not attached to the scheduled run (its web/API page is refused, although git ls-remote answered). VOICE.md does not exist yet, the VoxCPM2 license was not checked.
 - Owner must do: claude.ai > Settings > Capabilities > allowed domains: elevenlabsusercontent.com, huggingface.co and *.hf.co (big model files usually come from there; not tested).
 - Next, once allowed: curl the full_res_url to huss/ep2/raw.mp3 (do NOT generate again), then DAILY.md from step 2, upload "They Laughed At My 1 cm Power 😑", scheduled at 22:00 Dubai on the first free day. Then the VoiceStudio step.
+
+## 30 Dec 2026, 02:57 run: STOPPED again, still PENDING_VOICE (nothing made, uploaded or scheduled)
+- Same block: elevenlabsusercontent.com, huggingface.co and the hf.co download hosts tested are refused by the session's network settings. The owner step above is still open.
+- Checked: owner's PC is online, built-in browser is signed in to YouTube Studio on the Imredguy channel address, no scheduled Shorts among the newest ones. Upload was not tried.
