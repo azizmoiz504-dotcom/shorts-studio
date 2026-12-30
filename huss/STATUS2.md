@@ -1,3 +1,12 @@
+# NOW (30 Dec, 21:55): READY TO RENDER ep2 - do this first tonight
+Websites work now (elevenlabsusercontent.com, huggingface.co, cdn.hf.co). Voice is aligned, times/words/end are the real ones (123.6 s), all shots checked with the real timing, owner approved the look. Do not re-check everything, go straight to:
+1. bash huss/setup.sh ; cd huss ; curl -sSfL -o ep2/raw.mp3 https://raw.githubusercontent.com/azizmoiz504-dotcom/shorts-studio/wip-ep2/ep2_voice.mp4
+2. python3 voice.py ep2 ep2/script.json ep2/raw.mp3 auto   (must print END 123.59)
+3. sound mix (DAILY.md step 5, prints about -14 LUFS), then render.sh ep2 until final.mp4 (about 3,700 frames, about 105 minutes: start by 03:25)
+4. final check, upload, schedule 22:00 on the first free day (31 Dec if done in time), title "They Laughed At My 1 cm Power 😑", then the two critics.
+After that, next night: VOICE.md. Hugging Face may answer 429 (busy shared address): wait and retry politely a few times, no accounts or tokens.
+
+# HISTORY
 29 Dec 2026: ep2 is ready except voice, render, upload. All older videos are private on the channel; nothing is scheduled. Daily tasks for money/animals/what-if are off for good.
 ElevenLabs take for ep2 (paid already, voice Liam): connector tool creative_get_generations, flow_id Dd7U56K4PCV5vNsXgUHn, generation_id d5xGSh59Vd5Sl5jJ7aIJ -> full_res_url (host elevenlabsusercontent.com). About 1,870 free credits left until late January.
 
