@@ -10,3 +10,9 @@ ElevenLabs take for ep2 (paid already, voice Liam): connector tool creative_get_
 ## 30 Dec 2026, 02:57 run: STOPPED again, still PENDING_VOICE (nothing made, uploaded or scheduled)
 - Same block: elevenlabsusercontent.com, huggingface.co and the hf.co download hosts tested are refused by the session's network settings. The owner step above is still open.
 - Checked: owner's PC is online, built-in browser is signed in to YouTube Studio on the Imredguy channel address, no scheduled Shorts among the newest ones. Upload was not tried.
+
+## 30 Dec 2026 access test (scheduled run, nothing generated or rendered)
+- elevenlabsusercontent.com: OK. ep2 voice downloaded, real mp3, 137.95 s, 2,224,829 bytes.
+- huggingface.co: reachable, not blocked by our settings. Its file list and the model.safetensors redirect answered, but the config.json download got 429 (Hugging Face rate limits this shared IP; it asks for an account / HF_TOKEN). Tried once, not retried.
+- us.aws.cdn.hf.co (where VoxCPM2 model.safetensors redirects): OK, a 100-byte test read answered 206. Full download not tested.
+- ep2 voice link: https://raw.githubusercontent.com/azizmoiz504-dotcom/shorts-studio/uploads/ep2_voice.mp3.mp4 (it is an mp3; the hand-off script adds .mp4. The uploads branch is overwritten by the next hand-off, so save it as huss/ep2/raw.mp3 first.)
