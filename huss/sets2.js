@@ -501,3 +501,4 @@ export function makeProps2(){const c={},o={},D={crystal,steelBlock,cottage,book,
  for(const k in D)Object.defineProperty(o,k,{get:()=>c[k]??=D[k](),enumerable:true});Object.defineProperty(o,'make',{value:k=>D[k]()});return o}
 //@@END
 export function makeSets2(){const c={},o={};for(const[k,f]of Object.entries({hall,canteen,attic,yard:()=>yard(false),plaza:()=>yard(true)}))Object.defineProperty(o,k,{get:()=>c[k]??=f(),enumerable:true});o.sky=sky;return o}
+export {makeCtx,Bake,M,V3,fbm,lamp,flames,addPlanes,box,br,cyl,sph,tor,lat,grid,gridF,tube,rock,arch,arcPts,rise,lancet,flameAt,bannerG,chain,finish,flick,ss};

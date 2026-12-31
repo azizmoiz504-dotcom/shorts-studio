@@ -148,7 +148,7 @@ def heart(): t = T(.25); b = fade(osc(48+60*np.exp(-t*30))*np.exp(-t*13), .003);
 def whoosh(d=.42, hi=2600): u = T(d); x = noise(d); m = np.exp(-((u-d*.55)/(d*.2))**2); return norm(fade(bp(x, 280, hi*.6, 1)*m+bp(x, hi*.6, hi*1.3, 1)*m**3*.6, .02, .05), .4)
 SFX = dict(creak=creak, thump=thump, steps=steps, lightsteps=lightsteps, cloth=cloth, clank=clank, armour=armour, sword=sword, moo=moo, horse=horse, hooves=hooves, cheer=cheer,
            crowdlaugh=crowdlaugh, giggle=giggle, gasp=gasp, crickets=crickets, splash=splash, duck=duck, plop=plop, paper=paper, bell=bell, drip=drip, bones=bones, rocks=rocks,
-           rumble=rumble, coins=coins, shine=shine, heart=heart, whoosh=whoosh, boom=boom, slam=slam)
+           rumble=rumble, coins=coins, shine=shine, heart=heart, whoosh=whoosh, boom=boom, slam=slam, riser=lambda: riser(1.25, 180, 3400)*.7)
 WET = dict(bell=.5, clank=.2, armour=.15, cheer=.2, crowdlaugh=.15, thump=.2, drip=.6, giggle=.25, shine=.5, gasp=.2, sword=.3, horse=.2, moo=.12, creak=.2, coins=.25)
 
 # ---------- instruments (soundfont) ----------

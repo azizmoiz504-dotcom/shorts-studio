@@ -5,7 +5,7 @@ a=sys.argv;ep,mode=a[1],a[2]
 sc={'sheet':a[7] if len(a)>7 else '.4','still':'1','part':a[6] if len(a)>6 else '1'}[mode]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox','--js-flags=--max-old-space-size=3000'])
-    g=b.new_page();g.set_default_timeout(280000);g.on('pageerror',lambda e:print('ERR',e));g.on('console',lambda m:print(m.type,m.text[:300]) if m.type=='error' else None)
+    g=b.new_page();g.set_default_timeout(150000);g.on('pageerror',lambda e:print('ERR',e));g.on('console',lambda m:print(m.type,m.text[:300]) if m.type=='error' else None)
     g.goto(f'http://localhost:8123/huss/film.html?ep={ep}&s={sc}');g.wait_for_function('window.ok');D=lambda s:base64.b64decode(s.split(',')[1])
     if mode=='sheet':open(a[4],'wb').write(D(g.evaluate(f"sheet([{a[3]}],{a[5] if len(a)>5 else 6},{a[6] if len(a)>6 else 270})")));print(g.evaluate('info()'))
     elif mode=='still':open(a[4],'wb').write(D(g.evaluate(f'jpg({a[3]},.95)')))

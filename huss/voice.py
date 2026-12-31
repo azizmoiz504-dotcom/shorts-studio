@@ -4,6 +4,8 @@ import sys,json,re,os,subprocess,numpy as np,soundfile as sf
 ep,sp,raw=sys.argv[1:4];tempo=sys.argv[4] if len(sys.argv)>4 else '1.35';os.makedirs(ep,exist_ok=True);S=json.load(open(sp))
 GAP2=dict(cm=.3,thats=.25,yes=.45,frank=.4,name=.3,quiet=.5,always=.3,cup=.35,tower=.25,tired=.3,nobody=.55,best=.25,finger=.35,nothing=.9,did=.35,half=.45,slide=.6,silent=.6,cheat=.2,throw=.3,still=.35,miss=.55,far=.35,heavy=.5,moon=.6,laugh1=.3,srank=.3,house1=.2,drop=.35,strange=.3,soup=.35)
 GAP=GAP2 if 'ep2' in ep else dict(sil=1.0,thep=.45,hisguy=.6,guard=.12,me=.2,so=.15,h1=.15,look=.5,f1=.35,f2=.7,cry=.7,winr=.45,three=.3,laugh=.35,kin=.35,still=.2,grd=.25)
+PAD=1.6
+if os.path.exists(ep+'/gaps.json'): GAP=json.load(open(ep+'/gaps.json'));PAD=GAP.pop('_end',1.6)   # silence after a line in seconds, '_end' = after the last line
 # the chant, measured on the original meme: two quick triplets, breathy, one 'huss' every .2 s
 CH=[0,.215,.415,1.0,1.21,1.41];CL=.19;isH=lambda i:re.match(r'h\d$',i)
 def chant_words(t):return [['Huss!',round(t+c,3),round(t+c+CL,3)] for c in CH]
@@ -17,7 +19,7 @@ if raw=='EST':
         for w in s['say'].split():
             d=(.42 if cl(w)=='huss' else .10+.026*len(cl(w)));o.append([w,round(t,3),round(t+d,3)]);t+=d
         W[s['id']]=o;T[s['id']]=[o[0][1],o[-1][2]];t+=GAP.get(s['id'],.13)
-    json.dump(T,open(ep+'/times.json','w'));json.dump(W,open(ep+'/words.json','w'));json.dump(dict(end=round(t+1.6,2)),open(ep+'/end.json','w'));print('END',t+1.6);sys.exit()
+    json.dump(T,open(ep+'/times.json','w'));json.dump(W,open(ep+'/words.json','w'));json.dump(dict(end=round(t+PAD,2)),open(ep+'/end.json','w'));print('END',t+PAD);sys.exit()
 if tempo=='auto': # aim: 4.1 spoken words a second without the pauses; at most 10% of it as pitch, the rest as pure speed
     r=subprocess.run(['ffmpeg','-i',raw,'-af','silencedetect=n=-38dB:d=0.18','-f','null','-'],capture_output=True,text=True).stderr
     sil=sum(float(v) for v in re.findall(r'silence_duration: ([\d.]+)',r));dur=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',raw],capture_output=True,text=True).stdout)
@@ -60,5 +62,5 @@ for k,s in enumerate(S):
     o=t-a;W[s['id']]=[[w,round(p+o,3),round(r+o,3)] for w,(p,r) in zip(ws,q)];T[s['id']]=[W[s['id']][0][1],W[s['id']][-1][2]];out.append((t,seg));t=T[s['id']][1]+max(.05,GAP.get(s['id'],min(real,.16)))
 buf=np.zeros(int((t+2)*SR))
 for a,g in out:buf[int(a*SR):int(a*SR)+len(g)]+=g
-end=round(t+1.6,2);sf.write(ep+'/voice.wav',buf[:int(end*SR)],SR);json.dump(T,open(ep+'/times.json','w'));json.dump(W,open(ep+'/words.json','w'));json.dump(dict(end=end),open(ep+'/end.json','w'));print('END',end)
+end=round(t+PAD,2);sf.write(ep+'/voice.wav',buf[:int(end*SR)],SR);json.dump(T,open(ep+'/times.json','w'));json.dump(W,open(ep+'/words.json','w'));json.dump(dict(end=end),open(ep+'/end.json','w'));print('END',end)
 for k,v in T.items():print(k,*v)

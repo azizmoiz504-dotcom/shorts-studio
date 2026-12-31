@@ -251,8 +251,9 @@ const bootP=(c,r,o={})=>(g,w,h)=>{const L=w/4;cloth(g,c,'leather',0,0,w,h,{t:1,g
 const D2=PI/180,yS=y=>1.794-y; // yS: path length that ends at height y on the head
 
 // ================= HERO =================
-function hero(){
-  const r=rng(11),skin='#d9a580',LN='#8f8169',VS='#3c3029',VS2='#2c2320',TR='#2f2c31',f=new Fig({skin,res:1024,face:{brow:'#17120f',ink:'#14100f',bags:1,browW:.03},def:{eyes:'half',mouth:'flat'}});
+// pal: optional other colours, so the same body can play somebody new
+export function hero(pal={}){
+  const r=rng(11),skin=pal.skin??'#d9a580',LN=pal.linen??'#8f8169',VS=pal.vest??'#3c3029',VS2='#2c2320',TR='#2f2c31',f=new Fig({skin,res:1024,face:{brow:'#17120f',ink:'#14100f',bags:1,browW:.03},def:{eyes:'half',mouth:'flat'}});
   const linen=(g,x,y,w,h)=>cloth(g,LN,'linen',x,y,w,h,{t:.9,grime:.34});
   const torso=(g)=>{linen(g,0,0,6,2);
     // shirt: open collar with a glimpse of skin and laces
@@ -296,7 +297,7 @@ function hero(){
   // loose shirt collar standing round the neck
   arc(F4&&f,'torso',{r0:.7,r1:.78,y0:1.97,h:.17,a0:26*D2,a1:334*D2,th:.05,n:22,hf:(u)=>.75+.35*Math.pow(Math.abs(u*2-1),2),draw:(g,w,h)=>{linen(g,0,0,w,h);bunch(g,0,0,w,h,14,r,.7);stitch(g,[[0,.08],[w,.08]],'#d6c5a3');vgrad(g,0,0,w,h,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,.5)']])}});
   // hair: black, thick, messy, falling over the eyes
-  const h=new Hair(7,['#050507','#121319','#30333d']);h.cap(a=>lerp(.12,.98,Math.pow((1+Math.cos(a))/2,1.3)));const d=D2;
+  const h=new Hair(7,pal.hair??['#050507','#121319','#30333d']);h.cap(a=>lerp(.12,.98,Math.pow((1+Math.cos(a))/2,1.3)));const d=D2;
   h.layer(11,98*d,262*d,{s0:.55,s1:[yS(.26),yS(.13)],w:[.3,.4],lift:.05,flick:[.0,.1],twist:[-.18,.18],tone:[0,.4],seg:5});
   for(const m of[1,-1]){h.layer(4,56*d*m,100*d*m,{s0:.45,s1:[yS(.38),yS(.2)],w:[.26,.34],lift:.08,flick:[.02,.12],twist:[-.12,.12],tone:[0,.5]})}
   h.layer(10,80*d,280*d,{s0:.25,s1:[yS(.6),yS(.25)],w:[.3,.4],lift:.13,flick:[.14,.34],twist:[-.3,.3],tone:[.2,.7]});
@@ -308,8 +309,8 @@ function hero(){
 
 // ================= KAEL =================
 const swept=(h,x0,x1,o={})=>{const r=h.r,l=o.lift??.3,sw=o.sw??0;h.lock([[x0,.93+r()*.05,.655-x0*x0*.45],[x0*1.05+sw*.1,1.2+l*.5,.66-x0*x0*.5],[x0*1.08+sw*.2,1.33+l,.36],[x0*1.12+sw*.4,1.34+l+r()*.05,.02],[x1*1.05+sw,1.18+l*.55,-.48-r()*.08],[x1+sw*1.1,(o.y??.62)+r()*.12,-.76-(o.fl??.1)*r()*2]],o.w??.3,o.th??.08,{seg:o.seg??8,tone:o.tone,root:.75,o:null,cen:1})};
-function kael(){
-  const r=rng(23),skin='#e8bd9c',NV='#1d2947',NV2='#121a30',GD='#c49a45',WH='#d9d4c8',f=new Fig({skin,face:{brow:'#8d7a55',ink:'#15110f',browW:.032},def:{eyes:'half',mouth:'smirk',brow:-.25}});
+export function kael(pal={}){
+  const r=rng(23),skin='#e8bd9c',NV=pal.coat??'#1d2947',NV2=pal.coat2??'#121a30',GD='#c49a45',WH='#d9d4c8',f=new Fig({skin,face:{brow:'#8d7a55',ink:'#15110f',browW:.032},def:{eyes:'half',mouth:'smirk',brow:-.25}});
   const nav=(g,x,y,w,h,c=NV)=>cloth(g,c,'wool',x,y,w,h,{t:.85,grime:.12});
   const torso=g=>{nav(g,0,0,6,2);soft(g,0,0,6,2,q=>{for(let i=0;i<34;i++){const x=r()*6,y=.75+r()*.7;crease(q,x-.3,y+(r()-.5)*.35,x+.25,y,(r()-.4)*.14,.03+r()*.02,.5+r()*.35)}for(let i=0;i<30;i++){const x=r()*6;crease(q,x,1.42,x+(r()-.5)*.1,1.0+r()*.2,.02,.026,.7);crease(q,x+.1,1.62,x+.1+(r()-.5)*.1,2.05,.02,.03,.8)}},.018);
     // white shirt and silk neckcloth
@@ -351,7 +352,7 @@ function kael(){
   f.put('armR',block(1.12,.17,1.14,ep,et,null,{r:.05}),-.04,.46,0,0,0,.05);
   // one-shoulder cape: fur-less heavy cloth, own pivot at the shoulders (kael.cape.rotation.x)
   const c=f.c;c.cape=new T.Group();c.cape.name='cape';c.cape.position.set(0,2.02,-.5);c.torso.add(c.cape);
-  const CP='#40101b',cr=A.reg(3.6,3.3,(g,w,h)=>{cloth(g,CP,'wool',0,0,w,h,{t:.9,grime:.18});hang(g,0,0,w,h,17,r,1.15,.03);hang(g,0,0,w,h,12,r,.6,.012);trim(g,0,h-.12,w,h-.12,.2,GD,sh(CP,.5));thread(g,[[0,h-.27],[w,h-.27]],GD,.014,{});trim(g,.07,0,.07,h,.11,GD,sh(CP,.5));trim(g,w-.07,0,w-.07,h,.11,GD,sh(CP,.5));flourish(g,w*.45,h-.5,.95,GD);for(const x of[.17,.31,.59,.73])flourish(g,w*x,h-.32,.4,GD);vgrad(g,0,0,w,.7,[[0,'rgba(6,0,4,.6)'],[1,'rgba(6,0,4,0)']]);vgrad(g,0,h-.8,w,.8,[[0,'rgba(6,0,4,0)'],[1,'rgba(6,0,4,.35)']])}),cl=A.reg(1.8,1.6,(g,w,h)=>{cloth(g,'#1a1626','wool',0,0,w,h);hang(g,0,0,w,h,12,r,.9);vgrad(g,0,0,w,h,[[0,'rgba(0,0,0,.6)'],[1,'rgba(0,0,0,.1)']])});
+  const CP=pal.cape??'#40101b',cr=A.reg(3.6,3.3,(g,w,h)=>{cloth(g,CP,'wool',0,0,w,h,{t:.9,grime:.18});hang(g,0,0,w,h,17,r,1.15,.03);hang(g,0,0,w,h,12,r,.6,.012);trim(g,0,h-.12,w,h-.12,.2,GD,sh(CP,.5));thread(g,[[0,h-.27],[w,h-.27]],GD,.014,{});trim(g,.07,0,.07,h,.11,GD,sh(CP,.5));trim(g,w-.07,0,w-.07,h,.11,GD,sh(CP,.5));flourish(g,w*.45,h-.5,.95,GD);for(const x of[.17,.31,.59,.73])flourish(g,w*x,h-.32,.4,GD);vgrad(g,0,0,w,.7,[[0,'rgba(6,0,4,.6)'],[1,'rgba(6,0,4,0)']]);vgrad(g,0,h-.8,w,.8,[[0,'rgba(6,0,4,0)'],[1,'rgba(6,0,4,.35)']])}),cl=A.reg(1.8,1.6,(g,w,h)=>{cloth(g,'#1a1626','wool',0,0,w,h);hang(g,0,0,w,h,12,r,.9);vgrad(g,0,0,w,h,[[0,'rgba(0,0,0,.6)'],[1,'rgba(0,0,0,.1)']])});
   // u runs from the outer left arm round the back to the right shoulder blade
   f.extra.push([sheet(22,5,(u,v)=>{const L=3.6*u,fl=1+.13*v;let x,z;const w1=.62;if(L<w1){x=2.09;z=.12-L}else{x=2.09-(L-w1);z=-.5}const q=Math.min(1,Math.abs(L-w1)/.16);if(q<1){x-=(1-q)*.05;z+=(1-q)*.05}
     const fo=(.055+.05*v)*Math.sin(u*31+.6*Math.sin(v*3))*Math.min(1,v*2.2)+.03*Math.sin(u*13);if(L<w1){x+=.04+fo*.8+.1*v}else z-=.06+fo+.34*v*v+.06*v;x=(x-.6)*fl+.6;return[x,-3.05*v+.1*Math.sin(u*PI)*v-(L<w1?0:.0)+.05*Math.sin(u*31)*v*.4,z+.5]},cr,cl,.05),c.cape,'capeMesh']);
@@ -360,7 +361,7 @@ function kael(){
   f.gold('torso',new T.SphereGeometry(.12,10,5).scale(1,1,.5),G1,.82,1.8,.55);f.gold('torso',new T.TorusGeometry(.12,.022,4,12),'#c98f35',.82,1.8,.57);f.gold('torso',new T.SphereGeometry(.12,10,5).scale(1,1,.5),G1,-.82,1.8,.55);
   const ch=[];for(let i=0;i<19;i++){const u=(i+.5)/19,x=lerp(-.74,.74,u);ch.push(place(new T.TorusGeometry(.042,.013,3,5),x,1.76-.3*Math.sin(u*PI)*1.0,.585,0,i%2*1.1,.8*(u-.5)))}for(const g of ch)f.gold('torso',g,G1);
   // silver-blond hair swept back
-  const h=new Hair(31,['#9a8553','#dbc794','#fff2cc']),d=D2;h.cap(a=>lerp(.06,1.14,Math.pow((1+Math.cos(a))/2,1.5)));
+  const h=new Hair(31,pal.hair??['#9a8553','#dbc794','#fff2cc']),d=D2;h.cap(a=>lerp(.06,1.14,Math.pow((1+Math.cos(a))/2,1.5)));
   h.layer(8,105*d,255*d,{s0:.6,s1:[yS(.62),yS(.46)],w:[.28,.36],lift:.06,flick:[.0,.1],twist:[-.12,.12],tone:[0,.5],seg:5});
   for(const m of[1,-1]){for(let i=0;i<6;i++){const y=1.08-i*.13;h.lock([[m*.57,1.12-i*.05,.5-i*.17],[m*(.73+.012*i),1.0-i*.05,.3-i*.17],[m*(.76+.012*i),.76-i*.03,.04-i*.16],[m*(.73+h.r()*.05),.44+h.r()*.1,-.2-i*.14]],.26,.07,{tone:.2+h.r()*.6,root:.5,seg:6})}h.lock([[m*.6,.95,.38],[m*.68,.75,.42],[m*.7,.55,.36],[m*.69,.4,.3]],.15,.05,{tone:.5,root:.6,seg:5})}
   under(h,.98,8,60,{tone:[.4,.9]});for(const m of[1,-1])for(let i=0;i<3;i++)h.lock([[m*(.5-.04*i),1.22,.3-i*.22],[m*.7,1.17-.02*i,.08-i*.2],[m*(.78-.03*i),.86,-.2-i*.16],[m*(.72-.08*i),.55+.06*h.r(),-.45-i*.12]],.32,.07,{tone:.3+h.r()*.6,root:.7,seg:5,cen:1});
