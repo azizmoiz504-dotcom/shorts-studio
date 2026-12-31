@@ -1,5 +1,6 @@
 # OWNER REJECTED THE FREE VOICE (31 Dec): "crisp, with enthusiasm" is what he wants, like the big story channels
 Do NOT render or upload ep3 with wip-ep3/ep3_voice.mp4 (VoxCPM2). Script, shots and cues stay. ep3 needs a new voice take first, then voice.py, a new mix and a quick picture check, then the render steps below.
+WAITING FOR THE OWNER: he was told (31 Dec, 11:15) that ElevenLabs free-plan audio is non-commercial for ever and needs "elevenlabs.io" in the video title; Starter (about $6 a month) has the commercial licence. Do not generate ep3's voice on the free plan; about 1,660 free credits left. ep3 is 1,248 characters. Demo sent: Liam, eleven_v4, tags [excited, fast storyteller], pauses cut, tempo 1.12, EQ + compressor.
 
 # NOW (31 Dec, 05:50): READY TO RENDER ep3 - do this first tonight (1 Jan, 03:00)
 "They Laughed Because My Level Was 0" (81 s, 2,432 frames, about 60 minutes). Everything is made and checked with the real voice timing. Only if the owner wrote here that he dislikes the new voice: stop and design another one (VOICE.md) first.
