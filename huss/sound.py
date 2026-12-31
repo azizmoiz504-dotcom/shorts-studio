@@ -13,6 +13,7 @@ CUE LIST: one short string per line id:   "mood | sound@when*volume/pan  sound@w
         stop   music fully off (punchline, effects still play)               silence  everything off, digital zero, until the next line
         finale riser, then the giant cliffhanger hit when the line ends
   when: 0.2 = seconds after the line starts; w2 = start of word 2 (first word is w0, last is w-1); e = line end; add an offset like w2+.1 or e-.3
+  slam = the BIG hit: louder than the voice, music drops out just before it. Put it on the exact contact time of the picture, no word on top, at most 3 per film.
   volume 1 = normal, pan -1 left .. 1 right.   Sounds: see SFX at the bottom of the effects part.
 An id with no cue gets 'beat' (or 'chant' if all its words are "huss")."""
 import os, re, json, subprocess, tempfile, numpy as np, soundfile as sf, mido
@@ -140,13 +141,14 @@ def bones(): return norm(scatter(.4, [(k*.055, bp(noise(.03), 700, 2600)*np.exp(
 def rocks(d=1.2):
     r = np.random.default_rng(8); return norm(scatter(d, [(r.uniform(0, 1)**1.4*(d-.2), bp(noise(.12), a := r.uniform(140, 500), a*3.2)*np.exp(-T(.12)*40)*r.uniform(.3, 1)) for _ in range(24)]), .55)
 def rumble(d=2.2): u = T(d); return norm(fade(np.tanh(1.5*flt(noise(d), 110, 'low', 3)*9)*(.4+.6*u/d)+.4*osc(41+6*u), .15, .25), .75)
+def slam(): return norm(scatter(1.6, [(0, thump()*1.0), (0, boom(1.5, 120)*.9), (0, sub808(33, 1.1, 4, -4)*.9), (0, bp(noise(.25), 900, 6000)*np.exp(-T(.25)*28)*.5), (.05, rocks(1.2)*.5)]), .9)  # the BIG hit: not pushed under the voice, music drops out .3 s before it
 def coins(): return norm(scatter(.8, [(t, fade(ring([(f, 1), (f*1.52, .5), (f*2.1, .25)], .4, 13), .001)*g) for t, f, g in ((0, 2050, .8), (.08, 2620, 1), (.2, 2300, .5), (.3, 2900, .35))]), .4)
 def shine(): return norm(scatter(1.2, [(k*.05, fade(ring([(mf(n), 1), (mf(n)*3, .2)], .8, 5), .002)) for k, n in enumerate((77, 81, 84, 88, 93))]), .35)
 def heart(): t = T(.25); b = fade(osc(48+60*np.exp(-t*30))*np.exp(-t*13), .003); return norm(scatter(.6, [(0, b), (.2, b*.75)]), .8)
 def whoosh(d=.42, hi=2600): u = T(d); x = noise(d); m = np.exp(-((u-d*.55)/(d*.2))**2); return norm(fade(bp(x, 280, hi*.6, 1)*m+bp(x, hi*.6, hi*1.3, 1)*m**3*.6, .02, .05), .4)
 SFX = dict(creak=creak, thump=thump, steps=steps, lightsteps=lightsteps, cloth=cloth, clank=clank, armour=armour, sword=sword, moo=moo, horse=horse, hooves=hooves, cheer=cheer,
            crowdlaugh=crowdlaugh, giggle=giggle, gasp=gasp, crickets=crickets, splash=splash, duck=duck, plop=plop, paper=paper, bell=bell, drip=drip, bones=bones, rocks=rocks,
-           rumble=rumble, coins=coins, shine=shine, heart=heart, whoosh=whoosh, boom=boom)
+           rumble=rumble, coins=coins, shine=shine, heart=heart, whoosh=whoosh, boom=boom, slam=slam)
 WET = dict(bell=.5, clank=.2, armour=.15, cheer=.2, crowdlaugh=.15, thump=.2, drip=.6, giggle=.25, shine=.5, gasp=.2, sword=.3, horse=.2, moo=.12, creak=.2, coins=.25)
 
 # ---------- instruments (soundfont) ----------
@@ -212,7 +214,7 @@ def make(times, words, end, out_wav, voice_wav=None, cues=None, seed=11, stems=N
         if runs and runs[-1][0] == md and md not in ('chant', 'finale'): runs[-1][2] = b; runs[-1][3].append(k)
         else: runs.append([md, a, b, [k]])
     if runs and runs[0][0] in BPM: runs[0][1] = 0.
-    mute, dead, chants, bar, love_pos, hits = [], [], 0, 0, 0, []
+    mute, dead, chants, bar, love_pos, hits, slams = [], [], 0, 0, 0, [], []
     K, S, C, H = kick(), snap(), clap(), hat()
     for md, a, b, ks in runs:
         if md in ('stop', 'silence'): (mute if md == 'stop' else dead).append((a, b)); continue
@@ -291,6 +293,7 @@ def make(times, words, end, out_wav, voice_wav=None, cues=None, seed=11, stems=N
     first = {r[3][0] for r in runs}
     for j, k in enumerate(ids):
         for name, t, g, pan in cue[k][1]:
+            if name == 'slam': slams.append((t, g, pan)); continue
             x = SFX[name]() if name != 'rumble' else rumble(max(1.2, end-t)); put(fx, x, t, g, pan, WET.get(name, .06)*g)
         if j and cue[k][0] not in ('chant', 'silence', 'stop', 'finale') and cue[ids[j-1]][0] != 'silence': put(fx, whoosh(.42, 1900+500*(j % 3)), times[k][0]-.23, .42 if k in first else .22, (-1)**j*.45)
     mus[:N] += B.render(N)*1.5
@@ -336,7 +339,12 @@ def make(times, words, end, out_wav, voice_wav=None, cues=None, seed=11, stems=N
     for L, G in ((mute, gate), (dead, allg)):
         for a, b in L: G[:] *= 1-np.interp(t, [a-.045, a-.005, b-.012, b-.002], [0, 1, 1, 0])
     mus *= (gate*allg)[:, None]; hit *= (gate*allg)[:, None]; fx *= allg[:, None]
-    bed = flt(mus+hit+fx, 36, 'high')
+    # slams: measured against the loud words, never ducked; the music leaves .3 s before each one
+    big = np.zeros((N+PAD, 2)); loud = np.percentile([rms(v[int(a*SR):int(b*SR)]) for k in ids for _, a, b in words.get(k, []) if b-a > .08] or [nom], 90) if voice_wav else nom
+    for x0, g, pan in slams:
+        x = slam(); put(big, x*(loud*10**(4/20)/rms(x[:int(.15*SR)])), x0, g, pan)
+        mus *= np.interp(t, [x0-.34, x0-.28, x0+.25, x0+.9], [1, 0, 0, 1])[:, None]
+    bed = flt(mus+hit+fx+big[:N], 30, 'high')
     bed *= allg[:, None]; mix = bed+v[:, None]
     fo = int(.06*SR); fe = np.ones(N); fe[-fo:] = np.linspace(1, 0, fo); mix *= fe[:, None]; mt = pl.Meter(SR); tot = np.ones(N)
     tpk = lambda x: float(np.abs(resample_poly(x, 4, 1, axis=0)).max())
