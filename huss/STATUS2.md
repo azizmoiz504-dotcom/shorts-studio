@@ -1,3 +1,6 @@
+# OWNER REJECTED THE FREE VOICE (31 Dec): "crisp, with enthusiasm" is what he wants, like the big story channels
+Do NOT render or upload ep3 with wip-ep3/ep3_voice.mp4 (VoxCPM2). Script, shots and cues stay. ep3 needs a new voice take first, then voice.py, a new mix and a quick picture check, then the render steps below.
+
 # NOW (31 Dec, 05:50): READY TO RENDER ep3 - do this first tonight (1 Jan, 03:00)
 "They Laughed Because My Level Was 0" (81 s, 2,432 frames, about 60 minutes). Everything is made and checked with the real voice timing. Only if the owner wrote here that he dislikes the new voice: stop and design another one (VOICE.md) first.
 1. bash huss/setup.sh ; cd huss ; curl -sSfL -o ep3/raw.mp3 https://raw.githubusercontent.com/azizmoiz504-dotcom/shorts-studio/wip-ep3/ep3_voice.mp4

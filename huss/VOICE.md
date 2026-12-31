@@ -1,3 +1,5 @@
+# REJECTED BY THE OWNER on 31 Dec 2026 (not crisp, no enthusiasm). Do not use this voice for a video.
+
 # VOICE: the free narrator (since 31 Dec 2026)
 Model VoxCPM2 (openbmb, Apache-2.0: commercial use allowed, checked on its Hugging Face page). The narrator was DESIGNED from a text description, he is not a copy of any person:
 "(A young American man, about 22, natural storyteller, calm confident low-mid voice, slightly fast, dry humor, close microphone)", seed 7. Never clone a real person, another channel or ElevenLabs.
