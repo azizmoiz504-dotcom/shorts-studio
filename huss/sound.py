@@ -146,10 +146,17 @@ def coins(): return norm(scatter(.8, [(t, fade(ring([(f, 1), (f*1.52, .5), (f*2.
 def shine(): return norm(scatter(1.2, [(k*.05, fade(ring([(mf(n), 1), (mf(n)*3, .2)], .8, 5), .002)) for k, n in enumerate((77, 81, 84, 88, 93))]), .35)
 def heart(): t = T(.25); b = fade(osc(48+60*np.exp(-t*30))*np.exp(-t*13), .003); return norm(scatter(.6, [(0, b), (.2, b*.75)]), .8)
 def whoosh(d=.42, hi=2600): u = T(d); x = noise(d); m = np.exp(-((u-d*.55)/(d*.2))**2); return norm(fade(bp(x, 280, hi*.6, 1)*m+bp(x, hi*.6, hi*1.3, 1)*m**3*.6, .02, .05), .4)
-SFX = dict(creak=creak, thump=thump, steps=steps, lightsteps=lightsteps, cloth=cloth, clank=clank, armour=armour, sword=sword, moo=moo, horse=horse, hooves=hooves, cheer=cheer,
+def cheep():  # one tiny bird call (ep4): two short up-down chirps, close and dry
+    d = .34; u = T(d); f = np.where(u < .13, 3100+1500*np.sin(np.pi*np.clip(u/.13, 0, 1)), 3000+2300*np.sin(np.pi*np.clip((u-.15)/.17, 0, 1)))
+    a = np.clip(np.sin(np.pi*np.clip(u/.13, 0, 1)), 0, 1)*.7+np.clip(np.sin(np.pi*np.clip((u-.15)/.17, 0, 1)), 0, 1); ph = 2*np.pi*np.cumsum(f)/SR
+    return norm(fade((np.sin(ph)+.22*np.sin(2*ph))*a, .004, .02), .6)
+def giant():  # the answer: the same call, five octaves lower, with breath and stone in it
+    d = 2.6; u = T(d); f = 46+38*np.sin(np.pi*np.clip(u/d, 0, 1))**2; ph = 2*np.pi*np.cumsum(f)/SR; x = sum(np.sin(k*ph+.6*k)/k**.8 for k in range(1, 14))
+    return norm(fade(np.tanh(.8*x)*(.75+.25*np.sin(2*np.pi*13*u))+.5*bp(noise(d), 120, 900)*np.sin(np.pi*u/d), .25, .8), .85)
+SFX = dict(cheep=cheep, giant=giant, creak=creak, thump=thump, steps=steps, lightsteps=lightsteps, cloth=cloth, clank=clank, armour=armour, sword=sword, moo=moo, horse=horse, hooves=hooves, cheer=cheer,
            crowdlaugh=crowdlaugh, giggle=giggle, gasp=gasp, crickets=crickets, splash=splash, duck=duck, plop=plop, paper=paper, bell=bell, drip=drip, bones=bones, rocks=rocks,
            rumble=rumble, coins=coins, shine=shine, heart=heart, whoosh=whoosh, boom=boom, slam=slam, riser=lambda: riser(1.25, 180, 3400)*.7)
-WET = dict(bell=.5, clank=.2, armour=.15, cheer=.2, crowdlaugh=.15, thump=.2, drip=.6, giggle=.25, shine=.5, gasp=.2, sword=.3, horse=.2, moo=.12, creak=.2, coins=.25)
+WET = dict(giant=.45, bell=.5, clank=.2, armour=.15, cheer=.2, crowdlaugh=.15, thump=.2, drip=.6, giggle=.25, shine=.5, gasp=.2, sword=.3, horse=.2, moo=.12, creak=.2, coins=.25)
 
 # ---------- instruments (soundfont) ----------
 #          channel, program, volume, pan, reverb
