@@ -1,7 +1,7 @@
 # Ideas (style 2). Tick when done. Each has: rule / shame / secret / last line.
 - [x] ep2 They Laughed At My 1 cm Power 😑 (scheduled 31 Dec 2026)
 - [ ] They Laughed At My 1 cm Power PT 2: the kingdom calls him because the moon is one centimeter too close every night, and somebody else is pulling it back.
-- [ ] They Laughed Because My Level Was 0: a number over every head; his is 0; no monster ever attacks him. / The counter only has three digits. "It's not zero. It started again."
+- [ ] (ep3, ready to render) They Laughed Because My Level Was 0: a number over every head; his is 0; no monster ever attacks him. / The counter only has three digits. "It's not zero. It started again."
 - [ ] They Laughed At My Shadow: everyone's shadow is a beast, his is a small cat. / In the exam every beast lies down flat on the floor. / "It's not my shadow. I'm its shadow."
 - [ ] They Forgot Me Every 10 Seconds: his power is that people forget him. / Guards, traps, even the king of demons forgets him in the middle of the fight. / "We have fought 400 times. You never remember."
 - [ ] They Made Me The Academy's Cleaner: F rank, mops the cellar every night, takes one day off sick. / Whatever he was mopping comes up. / "You can go home. I'll clean it up."
