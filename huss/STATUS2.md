@@ -1,4 +1,6 @@
-# VOICE (1 Jan 2027, newest): "B deep" and A, B, C are rejected too. No voice is approved: upload nothing. At night only do picture work (cast3.js, ep5 shots, PT2 and PT3 scripts), no voice samples.
+# VOICE (1 Jan 2027, newest): Google voice "Enzo" (top of VOICE.md) was recorded for ep5 PT1 and sent to the owner. Waiting for his yes. ep5 times/words fit Enzo.
+- Yes: finish ep5 PT1 (cast3.js people, shots, render, upload), then PT2 and PT3 with the same voice.
+- No answer: picture work only (cast3.js, ep5 shots, PT2 and PT3 scripts), upload nothing.
 
 # OWNER'S DECISIONS (1 Jan 2027, 09:45, written by him in chat) - these replace the voice part below
 1. Voice 1, 2 and 3 are ALL REJECTED ("every voice is shit"). He wants only the ep2 narrator: ElevenLabs Liam (TX3LPaxmHKxFdv7VOQHJ). Do not design more VoxCPM2 voices, do not send more samples, do not upload wip-ep3-final (it has Voice 1). Never clone Liam with a free tool.

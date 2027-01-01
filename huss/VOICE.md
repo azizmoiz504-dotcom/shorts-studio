@@ -1,3 +1,14 @@
+# GOOGLE VOICE "ENZO" (1 Jan 2027): the owner chose the Google route; the sample was sent, WAIT FOR HIS YES before uploading
+Google AI Studio, model Gemini 3.8 Flash TTS, voice Enzo ("crisp and eager, low pitch"), free tier, no key, no card, no cost. The built-in browser on his PC is signed in. The daily limit is not published; one whole film is ONE run. Never link a key or a card, never accept terms for him.
+Measured: words 100%, pitch 128 Hz, movement 18 semitones, quality 3.44 (Liam 119, 10.9, 3.42). ep5 PT1 raw take: wip-ep5/ep5_enzo_ogg.mp4 (it is an ogg).
+How:
+1. https://aistudio.google.com/generate-speech -> "Create new dialog" -> speaker button -> Enzo -> close the panel.
+2. Typing with the keyboard tool does not work. With javascript: native value setter on textarea[aria-label="Speech block text"] + input event = whole script in one block. Style button -> textarea in .cdk-overlay-container the same way. Do NOT press Enter there (it picks "Whisper"); click an empty part of the page to close.
+   Style: "Young American guy, early twenties, telling his best friend the craziest thing that happened to him. Very enthusiastic, fast, natural and human, real surprise, half laughing at times, low crisp voice. Short pauses only before the twist. Never sounds like reading."
+3. Run, wait about 40 s (it plays aloud on his PC; press Pause). Do NOT press Download: it opens a save window on his PC.
+4. Hook HTMLMediaElement.prototype.play to keep the element, click the button "Play" then "Pause": its src is data:audio/wav;base64 (24 kHz mono). In the page: AudioEncoder opus 80 kbit, 20 ms packets, join as [u16 little endian length + packet], btoa -> window.__b64. Return slices of 340,000 characters with the javascript tool: each is saved to a tool-result file.
+5. python3 tts/opus_in.py OUT.ogg FILE1 FILE2 FILE3 ; polish: silenceremove=stop_periods=-1:stop_duration=0.5:stop_threshold=-42dB:stop_silence=0.42,highpass=f=60,atempo=1.08,equalizer=f=3800:t=q:w=1.2:g=1.5,acompressor=threshold=-20dB:ratio=2:attack=8:release=110:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=9 ; then voice.py epN ... 1.0
+
 # "B DEEP" ALSO REJECTED BY THE OWNER (1 Jan 2027, third message). Make no more free AI voice samples unless he asks. Open options told to him: ElevenLabs Starter on his one account (Liam), or he records the script himself. Several free accounts: declined.
 
 # VOICE "B DEEP" (1 Jan 2027, sent to the owner with and without music; use it once he says yes)
