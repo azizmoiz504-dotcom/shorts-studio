@@ -1,16 +1,17 @@
-# OWNER REJECTED THE FREE VOICE (31 Dec): "crisp, with enthusiasm" is what he wants, like the big story channels
-Do NOT render or upload ep3 with wip-ep3/ep3_voice.mp4 (VoxCPM2). Script, shots and cues stay. ep3 needs a new voice take first, then voice.py, a new mix and a quick picture check, then the render steps below.
-WAITING FOR THE OWNER: he was told (31 Dec, 11:15) that ElevenLabs free-plan audio is non-commercial for ever and needs "elevenlabs.io" in the video title; Starter (about $6 a month) has the commercial licence. Do not generate ep3's voice on the free plan; about 1,660 free credits left. ep3 is 1,248 characters. Demo sent: Liam, eleven_v4, tags [excited, fast storyteller], pauses cut, tempo 1.12, EQ + compressor.
+# NOW (1 Jan 2027, 06:30): PENDING_VOICE_CHOICE. ep3 is finished but NOT uploaded; nothing is scheduled.
+The owner rejected the old free voice on 31 Dec. Three new designed voices were sent to him on 1 Jan (VOICE.md: Voice 1, 2, 3) together with the whole ep3 in Voice 1. ElevenLabs is still on the free plan (626 credits left); free-plan audio is non-commercial, so do not use it.
+Wait for his word. Do not upload ep3 before he approved a voice (here, in CLAUDE.md or in VOICE.md).
+- "Voice 1" approved: ep3 is READY TO UPLOAD. https://raw.githubusercontent.com/azizmoiz504-dotcom/shorts-studio/wip-ep3-final/ep3_final_voice1.mp4 (under 90 MB). Upload with DAILY.md step 8, title "They Laughed Because My Level Was 0 😑", first free day 22:00. Review is already done (reviews/ep3.md), no critics again.
+- "Voice 2": ep3 is recorded too (full_d.wav in voices.tar, see VOICE.md): python3 voice.py ep3 ep3/script.json full_d.wav auto, mix, picture check, render (about 55 minutes).
+- "Voice 3": record ep3 with it first (about 40 minutes), then the same.
+- None: 3 new designs (VOICE.md), ask again. Do not render another full film for a voice test.
+- No answer: do NOT make more samples. Work on ep4 instead (below), then stop.
+ep3 shots, cues and times in the repo fit Voice 1.
 
-# NOW (31 Dec, 05:50): READY TO RENDER ep3 - do this first tonight (1 Jan, 03:00)
-"They Laughed Because My Level Was 0" (81 s, 2,432 frames, about 60 minutes). Everything is made and checked with the real voice timing. Only if the owner wrote here that he dislikes the new voice: stop and design another one (VOICE.md) first.
-1. bash huss/setup.sh ; cd huss ; curl -sSfL -o ep3/raw.mp3 https://raw.githubusercontent.com/azizmoiz504-dotcom/shorts-studio/wip-ep3/ep3_voice.mp4
-2. python3 voice.py ep3 ep3/script.json ep3/raw.mp3 auto   (must print END about 81.06)
-3. sound mix (DAILY.md step 5, about -14 LUFS)
-4. render: render.sh ep3 AND render_back.sh ep3 at the same time (two workers, twice as fast), until ep3/out/final.mp4 exists
-5. final check, shrink to under 90 MB for the hand-off (2-pass x264, see DAILY.md step 8), upload, schedule 1 Jan 2027 22:00 (first free day), title "They Laughed Because My Level Was 0 😑", then the two critics (part D). ep3/NOTES.md says which 3 fixes and which one experiment (seamless loop) to judge.
-Weakest part of ep3: Voss hides the giant's face for a moment around 42-44 s.
-After that: make ep4 from IDEAS2.md with the free voice.
+ep4 "They Laughed At My Chicken" (63 s with estimated times): script, shots, cues, chick, dragons and mountain (sets4.js), sounds cheep and giant are made and looked at once. Still to do: the voice in the approved design (about 40 minutes, run alone), voice.py, mix, look at every shot again with the real times and reviews/ep3.md fixes, render, upload, critics.
+Weakest in ep4: 23 s (boy leaving, hero cut off at the right edge), 29 s (dragon's head out of the frame).
+
+ElevenLabs note for the owner: the ep2 narrator (Liam) was also made on the free plan.
 
 ep2 is DONE: "They Laughed At My 1 cm Power", https://youtube.com/shorts/GnNc7b7tW_E, scheduled 31 Dec 2026 22:00 Dubai, no issues found by YouTube, reviewed (reviews/ep2.md). Read its numbers from 2 Jan 22:00 on.
 

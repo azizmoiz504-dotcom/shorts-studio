@@ -25,7 +25,7 @@
 "knee": "tense | rumble@w3*.8 creak@w5*.7 slam@e+.25 rocks@e+.3*1.2",
 "silent": "silence",
 "trick": "drive | gasp@0*.3",
-"guard": "drive | steps@.0*.9 slam@w7-.1*.7 clank@w7-.1*1.4 sword@w7-.08*1 clank@w11+.3*.7",
+"guard": "drive | steps@.0*.9 slam@w9+0*.7 clank@w9+0*1.4 sword@w9+.02*1 clank@w11+.3*.7",
 "book": "broken | cloth@w5*.4 heart@w7*.6 thump@w9+.5*1 paper@w9+.5*1",
 "digits": "broken | heart@w3*.7",
 "after": "tense | riser@e+.2*.9 plop@e+.12*.6 plop@e+.46*.7 plop@e+.74*.8 plop@e+.98*.9 plop@e+1.18*1 slam@e+1.47 bell@e+1.5*.8"
