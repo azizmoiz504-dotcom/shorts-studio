@@ -1,3 +1,8 @@
+# NEW FREE CANDIDATES SENT 1 Jan 2027: "Free voice A / B / C" (owner has not chosen yet; use none before he does)
+A and B: Chatterbox (MIT), built-in voice, tts/say_cb.py. C: Qwen3-TTS 1.7B CustomVoice (Apache-2.0), speaker Aiden, pip qwen-tts, 5 s of work per second of voice, instruct "Hyped viral video narrator. Speak quickly with high energy, sharp clear words, big emphasis on the surprising words.", seed 11.
+Same lines, measured: Liam 120 Hz, pitch movement 10.7 semitones, clarity -10.6 dB | A 144, 14.2, -9.4 | B 128, 14.5, -9.1 (closest, most words recognised) | C 154, 15.0, -13.1. Nobody here can hear.
+Polish (ffmpeg -af): silenceremove=stop_periods=-1:stop_duration=0.25:stop_threshold=-38dB:stop_silence=0.22,highpass=f=70,atempo=T,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1:g=4,highshelf=f=7000:g=3,acompressor=threshold=-20dB:ratio=3:attack=4:release=90:makeup=3,loudnorm=I=-14:TP=-1.5:LRA=7     T = 1.0 (A), 1.06 (B), 1.14 (C)
+
 # ALL THREE NEW VOICES REJECTED BY THE OWNER (1 Jan 2027). He wants only Liam, the ep2 narrator. See the top of STATUS2.md. Everything below is history.
 
 # THREE NEW VOICES, WAITING FOR THE OWNER'S CHOICE (1 Jan 2027). Do not upload a video before he picked one.
