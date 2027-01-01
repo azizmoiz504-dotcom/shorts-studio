@@ -472,3 +472,4 @@ const STU=[
 const crowd=()=>STU.map(student);
 
 export function makeCast2(only){const o={},want=n=>!only||only.includes(n);if(want('hero'))o.hero=hero();if(want('kael'))o.kael=kael();if(want('judge'))o.judge=judge();o.crowd=want('crowd')?crowd():[];return o}
+export {Fig,Hair,arc,sheet,block,place,ringP,rebase,cloth,skinArm,trousers,bootP,crease,soft,bunch,hang,seam,stitch,corners,wear,button,lin,poly,box,tex,vgrad,hgrad,mix,sh,F4,L4,D2,yS,under,sides,back,crown,fringe,cap,curls,sq};

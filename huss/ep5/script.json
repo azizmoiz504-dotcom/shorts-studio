@@ -1,82 +1,142 @@
 [
 {
 "id": "cold",
-"say": "The coldest girl in my college lives right next door to me!"
+"who": "n",
+"say": "The coldest girl in my college lives right next door to me."
 },
 {
 "id": "zero",
-"say": "One whole year, and she has said zero words to me. Zero!"
+"who": "n",
+"say": "In one whole year, she has said one word to me."
+},
+{
+"id": "g1",
+"who": "g",
+"say": "Move."
 },
 {
 "id": "boys",
-"say": "Every guy on campus asked her out. Every single one got the same answer. No."
+"who": "n",
+"say": "Every guy at my college asked her out."
+},
+{
+"id": "same",
+"who": "n",
+"say": "And every single one got the same answer."
+},
+{
+"id": "g2",
+"who": "g",
+"say": "No."
 },
 {
 "id": "stairs",
+"who": "n",
 "say": "Then one night, I came home, and she was sitting on the stairs. Soaking wet. All alone."
 },
 {
 "id": "jacket",
+"who": "n",
 "say": "I didn't ask why. I just gave her my jacket, and ran!"
 },
 {
 "id": "sick",
+"who": "n",
 "say": "The next day, I was so sick, I couldn't even stand up."
 },
 {
 "id": "knock",
-"say": "And then, somebody knocked. It was her!"
+"who": "n",
+"say": "And then, somebody knocked."
 },
 {
-"id": "disgust",
-"say": "She looked at my room. She looked at me. And she said, this is disgusting."
+"id": "her",
+"who": "n",
+"say": "It was her!"
+},
+{
+"id": "look",
+"who": "n",
+"say": "She looked at my room. She looked at me."
+},
+{
+"id": "g3",
+"who": "g",
+"say": "This is disgusting."
 },
 {
 "id": "clean",
+"who": "n",
 "say": "Then she walked in, and cleaned the whole thing!"
 },
 {
 "id": "soup",
+"who": "n",
 "say": "She even made me soup. And oh my god, it was the best thing I ever ate!"
 },
 {
 "id": "ears",
-"say": "I told her that. She turned away. But her ears were bright red!"
+"who": "n",
+"say": "I told her that, and she turned away."
+},
+{
+"id": "g4",
+"who": "g",
+"say": "Just shut up and eat."
+},
+{
+"id": "red",
+"who": "n",
+"say": "But her ears were bright red!"
 },
 {
 "id": "night",
+"who": "n",
 "say": "From that day, she came over every single night."
 },
 {
 "id": "secret",
+"who": "n",
 "say": "But at college? She acted like she didn't even know me."
 },
 {
 "id": "popular",
+"who": "n",
 "say": "Then the most popular guy asked her out, in front of everybody!"
 },
 {
-"id": "cook",
-"say": "And she said, sorry. I already cook for somebody."
+"id": "g5",
+"who": "g",
+"say": "Sorry. I already cook for somebody."
 },
 {
 "id": "silent",
+"who": "n",
 "say": "The whole room went silent. And she looked straight at me!"
 },
 {
 "id": "book",
+"who": "n",
 "say": "That night, her recipe book fell on the floor, and I picked it up."
 },
 {
 "id": "name",
+"who": "n",
 "say": "On the very first page, was my name."
 },
 {
 "id": "date",
+"who": "n",
 "say": "And the date next to it? Three years ago."
 },
 {
 "id": "met",
+"who": "n",
 "say": "But I only met her last year!"
+},
+{
+"id": "g6",
+"who": "g",
+"say": "You weren't supposed to see that."
 }
 ]

@@ -1,0 +1,5 @@
+<!doctype html><style>@font-face{font-family:Cap;src:url(/fonts/Montserrat.ttf);font-weight:100 900}@font-face{font-family:Nun;src:url(/fonts/Nunito900.woff2);font-weight:200 1000}</style><script type="importmap">{"imports":{"three":"/huss/node_modules/three/build/three.module.js","three/addons/":"/huss/node_modules/three/examples/jsm/"}}</script><script type=module>
+import {Stage} from './core.js';import {makeCast3} from './cast3.js';import * as T from 'three';
+const st=new Stage(1620,1080,.8);const C=makeCast3();const L=Object.values(C);const f=new T.Mesh(new T.PlaneGeometry(80,60).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:0x5a5048}));f.receiveShadow=true;st.scene.add(f);
+L.forEach((c,i)=>{c.root.position.set((i%4-1.5)*4.2+(i>3?1.2:0),i>3?2.6:0,i>3?-5:0);c.root.rotation.y=-.12*(i%4-1.5);st.scene.add(c.root)});C.ivy.face.set({});
+window.go=(v)=>{st.light('warm',[0,3,0],14,{exp:1.5,fill:2});const P={a:[[0,5,19],[0,4.6,0],40],b:[[-4.3,5,9],[-4.2,4.2,0],44],c:[[0,4,-16],[0,4,0],50]}[v];st.view(0,...P,{drift:0});st.draw({bloom:.15});return st.cv.toDataURL('image/jpeg',.9)};window.tr=L.map(c=>c.name+':'+c.tris);window.ok=1</script>
