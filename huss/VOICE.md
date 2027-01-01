@@ -1,4 +1,19 @@
-# REJECTED BY THE OWNER on 31 Dec 2026 (not crisp, no enthusiasm). Do not use this voice for a video.
+# THREE NEW VOICES, WAITING FOR THE OWNER'S CHOICE (1 Jan 2027). Do not upload a video before he picked one.
+The old calm voice ("seed 7, calm confident low-mid") was REJECTED by the owner on 31 Dec 2026: not crisp, no enthusiasm. Never use it again.
+All new ones are designed from text with VoxCPM2 (Apache-2.0), nobody is copied. Files: curl -o voices.tar https://raw.githubusercontent.com/azizmoiz504-dotcom/shorts-studio/wip-voices/voices_tar.mp4 ; tar xf voices.tar
+| name for the owner | reference file | description used | seed | measured (pitch, speed, clarity 2-8 kHz against all) |
+|---|---|---|---|---|
+| Voice 1 | s_b.wav | An American male narrator in his twenties, high energy, hyped and dramatic, crisp articulation, smiling voice, fast and lively, clean professional studio recording | 8 | 186 Hz, 4.0 words/s, -9.5 dB |
+| Voice 2 | s_d.wav | Energetic male movie trailer style storyteller, American, about 28, warm but bright voice, intense, urgent, fast, sharp crisp diction, studio quality | 10 | 198 Hz, 3.9 words/s, -7.0 dB |
+| Voice 3 | s_e.wav | Cheerful confident American guy, 24, viral video narrator, enthusiastic and playful, strong emphasis on key words, quick rhythm, crisp bright sound | 11 | 215 Hz, 4.2 words/s, -13.8 dB |
+Rejected one for comparison: 132 Hz, 3.4 words/s, -17.0 dB. ep2 narrator (Liam): 120 Hz, -10.6 dB. These are measurements, nobody has listened.
+ref_text of all three: "My level was zero. Everyone laughed at me! In this world, everyone has a number over their head. The higher your number, the stronger you are. Then a monster came out, and it ran straight at me!"
+Polish after joining the pieces (ffmpeg -af), then voice.py ... auto:
+silenceremove=stop_periods=-1:stop_duration=0.45:stop_threshold=-38dB:stop_silence=0.4,highpass=f=75,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3600:t=q:w=1:g=3.5,highshelf=f=8500:g=3,acompressor=threshold=-20dB:ratio=3:attack=4:release=90:makeup=3,alimiter=limit=0.9
+Voice 2 is already bright: use the 3600 Hz and 8500 Hz boosts at half strength for it.
+Check a take: python3 tts/check_voice.py FILE.wav (pitch, speed, clarity; set T to the spoken text for the word check).
+ep3 is completely recorded with Voice 1 (full_b.wav) and Voice 2 (full_d.wav), polished and joined, in voices.tar. Raw speed of the work: 33 s per second of voice.
+In the commands below use the chosen s_X.wav as ref and the ref_text above (the old voice_ref.mp4 is the rejected voice).
 
 # VOICE: the free narrator (since 31 Dec 2026)
 Model VoxCPM2 (openbmb, Apache-2.0: commercial use allowed, checked on its Hugging Face page). The narrator was DESIGNED from a text description, he is not a copy of any person:
