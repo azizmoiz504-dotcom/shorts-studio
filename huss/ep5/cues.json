@@ -1,5 +1,5 @@
 {
-"cold": "beat | shine@.05*.6",
+"cold": "beat | shine@.5*.6",
 "zero": "beat | steps@.05*.6 steps@w4*.5",
 "g1": "stop | thump@.02*.6 crickets@e+.02*.5",
 "boys": "fair | shine@w5*.4",
@@ -17,7 +17,7 @@
 "ears": "love2 | cloth@w5*.9",
 "g4": "stop | plop@.0*.5",
 "red": "love | heart@.1*.9 heart@.9*.9",
-"night": "love2 | plop@.3*.4 giggle@w5*.5",
+"night": "love2 | plop@.3*.4 giggle@1.1*.5 cloth@2.1*.7",
 "secret": "broken | steps@.1*.6 crickets@w6*.4",
 "popular": "fair | steps@.1*.7 shine@w3*.7 gasp@w8*.9",
 "g5": "love | heart@w2*.7",
@@ -26,5 +26,5 @@
 "name": "tense | paper@.05*1 whoosh@w6*.8 heart@w7*1",
 "date": "tense | heart@w2*.8 thump@w6*.7",
 "met": "tense | heart@.2*1 heart@1.0*1 rumble@w3*.6 slam@e+.28",
-"g6": "silence | bell@e+.75*.7 thump@e+.75*.9"
+"g6": "tense | heart@.1*.6 heart@e+.1*.9 slam@e+.62 bell@e+.64*.8"
 }

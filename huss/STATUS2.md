@@ -1,6 +1,12 @@
-# VOICE (1 Jan 2027, newest): Google voice "Enzo" (top of VOICE.md) was recorded for ep5 PT1 and sent to the owner. Waiting for his yes. ep5 times/words fit Enzo.
-- Yes: finish ep5 PT1 (cast3.js people, shots, render, upload), then PT2 and PT3 with the same voice.
-- No answer: picture work only (cast3.js, ep5 shots, PT2 and PT3 scripts), upload nothing.
+# NOW (1 Jan 2027, 16:15)
+ep5 = "The Coldest Girl In College Lives Next Door PT 1": https://youtube.com/shorts/k39KCCk946s, SCHEDULED 1 Jan 2027 22:00 Dubai. Reviewed (reviews/ep5.md). No REVIEW PENDING.
+NEXT, night of 2 Jan 03:00-07:00: make ep6 = PT 2, plan in ep6/NOTES.md, public 2 Jan 22:00. Night of 3 Jan: PT 3, public 3 Jan 22:00. PT 1 promises "PART 2 TOMORROW", so PT 2 must not be late: if time gets short, make it shorter (55-60 s), never skip it.
+Time plan: 03:00 setup + voices, 03:40 script timing + places, 04:15 shots and looks, 05:00 render (2 workers, about 30 minutes for 70 s: these scenes render faster), 05:35 critics on the file, 05:50 repairs, only changed pieces again, 06:20 upload.
+VOICES APPROVED by the owner: Google AI Studio, Enzo + Kira (VOICE.md). Nothing else. Several ElevenLabs accounts: declined, never.
+He wants: the quality of ep2, no mistakes, people who look really different (cast3.js), girls speak with a girl's voice, 3 parts per story, storylines in the spirit of famous anime with our own people, scenes and twist.
+ep3 (Level 0) is finished only with a rejected voice: it can be recorded again with Enzo later, after this series. ep4 (chicken) also waits for Enzo.
+He allowed work in the daytime of 1 Jan only; the normal window stays 03:00-07:00.
+Schedule dialog of YouTube: after typing the time the DATE can jump (it became 10 Jan): set the time first, then the date (type "3 Jan 2027" in the date box, press Enter), read both again before pressing Schedule.
 
 # OWNER'S DECISIONS (1 Jan 2027, 09:45, written by him in chat) - these replace the voice part below
 1. Voice 1, 2 and 3 are ALL REJECTED ("every voice is shit"). He wants only the ep2 narrator: ElevenLabs Liam (TX3LPaxmHKxFdv7VOQHJ). Do not design more VoxCPM2 voices, do not send more samples, do not upload wip-ep3-final (it has Voice 1). Never clone Liam with a free tool.

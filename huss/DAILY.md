@@ -1,3 +1,4 @@
+# READ STATUS2.md FIRST: voices, cast and story rules changed on 1 Jan 2027 (cast3.js, sets5.js, tts/assemble.py, ep5/shots.js is the new model; ep2/ep3 are old models).
 # DAILY: one new Short in the owner's favourite style (CahBoo style). Be economical: no subagents (only exception: the two critics after the upload), at most about 8 contact sheets, no long web research.
 ## Time window: work only between 03:00 and 07:00 Dubai time (the owner needs his usage limit in the day)
 Check the clock (`TZ=Asia/Dubai date`) at the start, before rendering and before every render.sh call.
