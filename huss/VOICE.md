@@ -1,3 +1,12 @@
+# VOICES IN USE (approved by the owner 1 Jan 2027, 14:40: "we will use this"): Google AI Studio, free
+- Narrator: Enzo. Girl (Ivy): Kira ("cool and confident"). He wants a girl's voice for girls' lines. Other girls: Cleo, Veda, Zuri, Leda; other men: Mako, Riko, Ludo.
+- Helper script for the page: tts/aistudio.js (paste it, then voice(), fill(), Run, grab()). It opens with a real click on "Create new dialog" (computer tool, about 413,430).
+- One run per speaker, all lines of that speaker in script order. Short lines: an empty line between them and every line twice, then cut the better half with ffmpeg.
+- Enzo style: "Young American guy, early twenties, hyped storyteller of viral short videos, telling his best friend the craziest thing that ever happened to him. Fast and energetic from the very first word, crisp deep voice, punches the key words, big natural ups and downs, real surprise, a small laugh in the voice at the funny parts, then quieter and more mysterious from ... to the end. Completely natural, never sounds like reading, no long pauses."
+- Kira style: "Twenty year old American college girl, beautiful, ice cold, bored and short with everyone, but secretly shy and caring. Natural film acting, close to the microphone. Separate single lines, each from a different scene, with a full second of silence between them." + how to play the special lines.
+- Then fetch (tts/opus_in.py), EP/takes.json, EP/gaps.json, script lines with "who": python tts/assemble.py EP (venv: pip install faster-whisper librosa soundfile). It prints CHECK when a word was heard differently. Narrator tempo 1.1.
+- If the limit of Gemini 3.8 Flash TTS is reached: in "Run settings" choose Gemini 3.8 Flash-Lite TTS or 3.1 Flash TTS (own limits, same voices); else wait for the next day. Record PT 2 and PT 3 together when possible, so there is a reserve. Never several accounts, never a paid key.
+
 # GOOGLE VOICE "ENZO" (1 Jan 2027): the owner chose the Google route; the sample was sent, WAIT FOR HIS YES before uploading
 Google AI Studio, model Gemini 3.8 Flash TTS, voice Enzo ("crisp and eager, low pitch"), free tier, no key, no card, no cost. The built-in browser on his PC is signed in. The daily limit is not published; one whole film is ONE run. Never link a key or a card, never accept terms for him.
 Measured: words 100%, pitch 128 Hz, movement 18 semitones, quality 3.44 (Liam 119, 10.9, 3.42). ep5 PT1 raw take: wip-ep5/ep5_enzo_ogg.mp4 (it is an ogg).
