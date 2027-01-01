@@ -1,0 +1,22 @@
+{
+"cold": "beat | shine@w1*.3",
+"zero": "beat | plop@w-1*.5",
+"boys": "beat | giggle@w-1+.2*.5",
+"stairs": "broken | drip@w9*.7 drip@w11*.6",
+"jacket": "love | cloth@w6*.8 steps@w-1*.5",
+"sick": "broken | thump@w-2*.5",
+"knock": "stop | thump@w1*.7 thump@w1+.18*.7 thump@w1+.36*.7",
+"disgust": "stop | crickets@w8*.5",
+"clean": "beat | whoosh@w4*.7 shine@w-1*.5",
+"soup": "love2 | plop@w3*.5 shine@w9*.5",
+"ears": "love | heart@w5*.8",
+"night": "love2 | lightsteps@0*.5",
+"secret": "broken | cloth@w7*.4",
+"popular": "fair | gasp@w-1+.2*.7",
+"cook": "stop | heart@w3*.6",
+"silent": "silence",
+"book": "love | paper@w3*.9 thump@w5*.6",
+"name": "tense | heart@w5*.8",
+"date": "tense | heart@w6*.9",
+"met": "finale | slam@e+.15"
+}

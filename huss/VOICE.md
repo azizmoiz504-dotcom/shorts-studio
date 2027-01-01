@@ -1,3 +1,10 @@
+# VOICE "B DEEP" (1 Jan 2027, sent to the owner with and without music; use it once he says yes)
+Chatterbox (MIT), its built-in voice, no cloning of a person. The deeper tone comes from ref.wav: the engine's own voice pitched down. liam.wav is only for measuring, never use it as a reference.
+Files: curl -o v.tar https://raw.githubusercontent.com/azizmoiz504-dotcom/shorts-studio/wip-voices/ep5_voice_tar.mp4 (tar: ref.wav liam.wav best.wav = the finished ep5 PT1 narration)
+What made it natural: record PARAGRAPHS of 2-3 lines, never single lines (the voice jumped from line to line); 4-5 takes of each with different settings; score every take (whisper words, DNSMOS quality, pitch); join takes whose pitch is 125-150 Hz. Scripts in tts/best: c6.py (takes), pick2.py (scores), join.py (join, tone), paths inside point to /home/claude/q3. Setup: see tts/say_cb.py; for pick2: pip qwen-tts is not needed, only faster-whisper speechmos onnxruntime librosa.
+Time: 60 s of film = about 45 minutes of work for 4 takes, run alone (memory). Write lines the way people talk: exclamation marks, short reactions ("And oh my god"), questions.
+Measured: quality 3.3-3.5 (Liam 3.42), words 100%, pitch about 133 (Liam 119).
+
 # NEW FREE CANDIDATES SENT 1 Jan 2027: "Free voice A / B / C" (owner has not chosen yet; use none before he does)
 A and B: Chatterbox (MIT), built-in voice, tts/say_cb.py. C: Qwen3-TTS 1.7B CustomVoice (Apache-2.0), speaker Aiden, pip qwen-tts, 5 s of work per second of voice, instruct "Hyped viral video narrator. Speak quickly with high energy, sharp clear words, big emphasis on the surprising words.", seed 11.
 Same lines, measured: Liam 120 Hz, pitch movement 10.7 semitones, clarity -10.6 dB | A 144, 14.2, -9.4 | B 128, 14.5, -9.1 (closest, most words recognised) | C 154, 15.0, -13.1. Nobody here can hear.
