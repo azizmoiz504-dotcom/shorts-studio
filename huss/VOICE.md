@@ -1,3 +1,5 @@
+# "B DEEP" ALSO REJECTED BY THE OWNER (1 Jan 2027, third message). Make no more free AI voice samples unless he asks. Open options told to him: ElevenLabs Starter on his one account (Liam), or he records the script himself. Several free accounts: declined.
+
 # VOICE "B DEEP" (1 Jan 2027, sent to the owner with and without music; use it once he says yes)
 Chatterbox (MIT), its built-in voice, no cloning of a person. The deeper tone comes from ref.wav: the engine's own voice pitched down. liam.wav is only for measuring, never use it as a reference.
 Files: curl -o v.tar https://raw.githubusercontent.com/azizmoiz504-dotcom/shorts-studio/wip-voices/ep5_voice_tar.mp4 (tar: ref.wav liam.wav best.wav = the finished ep5 PT1 narration)
