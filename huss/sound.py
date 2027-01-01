@@ -153,7 +153,9 @@ def cheep():  # one tiny bird call (ep4): two short up-down chirps, close and dr
 def giant():  # the answer: the same call, five octaves lower, with breath and stone in it
     d = 2.6; u = T(d); f = 46+38*np.sin(np.pi*np.clip(u/d, 0, 1))**2; ph = 2*np.pi*np.cumsum(f)/SR; x = sum(np.sin(k*ph+.6*k)/k**.8 for k in range(1, 14))
     return norm(fade(np.tanh(.8*x)*(.75+.25*np.sin(2*np.pi*13*u))+.5*bp(noise(d), 120, 900)*np.sin(np.pi*u/d), .25, .8), .85)
-SFX = dict(cheep=cheep, giant=giant, creak=creak, thump=thump, steps=steps, lightsteps=lightsteps, cloth=cloth, clank=clank, armour=armour, sword=sword, moo=moo, horse=horse, hooves=hooves, cheer=cheer,
+def tick():
+    t = T(.09); return norm(np.sin(2*np.pi*2100*t)*np.exp(-t*90)+.7*np.sin(2*np.pi*780*t)*np.exp(-t*60)+.25*bp(noise(.09),1800,6000)*np.exp(-t*160), .75)
+SFX = dict(tick=tick, cheep=cheep, giant=giant, creak=creak, thump=thump, steps=steps, lightsteps=lightsteps, cloth=cloth, clank=clank, armour=armour, sword=sword, moo=moo, horse=horse, hooves=hooves, cheer=cheer,
            crowdlaugh=crowdlaugh, giggle=giggle, gasp=gasp, crickets=crickets, splash=splash, duck=duck, plop=plop, paper=paper, bell=bell, drip=drip, bones=bones, rocks=rocks,
            rumble=rumble, coins=coins, shine=shine, heart=heart, whoosh=whoosh, boom=boom, slam=slam, riser=lambda: riser(1.25, 180, 3400)*.7)
 WET = dict(giant=.45, bell=.5, clank=.2, armour=.15, cheer=.2, crowdlaugh=.15, thump=.2, drip=.6, giggle=.25, shine=.5, gasp=.2, sword=.3, horse=.2, moo=.12, creak=.2, coins=.25)

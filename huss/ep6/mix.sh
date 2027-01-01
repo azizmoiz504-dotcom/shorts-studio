@@ -1,0 +1,1 @@
+cd "$(dirname "$0")/.."; python3 -c "import json;from sound import make;L=lambda f:json.load(open(f'ep6/{f}.json'));make(L('times'),L('words'),L('end')['end'],'ep6/mix.wav','ep6/voice.wav',cues=L('cues'))"

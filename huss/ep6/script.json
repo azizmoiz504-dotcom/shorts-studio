@@ -1,0 +1,112 @@
+[
+{
+"id": "g1",
+"who": "g",
+"say": "You really don't remember me."
+},
+{
+"id": "book",
+"who": "n",
+"say": "The coldest girl in college had my name in her recipe book. Two years before we even met!"
+},
+{
+"id": "what",
+"who": "n",
+"say": "I said, remember you from where?"
+},
+{
+"id": "g2",
+"who": "g",
+"say": "Forget it."
+},
+{
+"id": "left",
+"who": "n",
+"say": "She took the book, and she left."
+},
+{
+"id": "none",
+"who": "n",
+"say": "The next night, no knock. No soup. Nothing."
+},
+{
+"id": "burn",
+"who": "n",
+"say": "So I tried to make it myself! Yeah. Don't ask."
+},
+{
+"id": "pass",
+"who": "n",
+"say": "At college, she walked right past me. Like always. But this time, it hurt."
+},
+{
+"id": "search",
+"who": "n",
+"say": "So I went through everything I had from January 2024!"
+},
+{
+"id": "mitten",
+"who": "n",
+"say": "And in an old box, I found one red mitten. Only one."
+},
+{
+"id": "hit",
+"who": "n",
+"say": "And then it hit me. The train station."
+},
+{
+"id": "bench",
+"who": "n",
+"say": "Three years ago, in the snow, there was a girl on a bench. Crying. I couldn't even see her face."
+},
+{
+"id": "gave",
+"who": "n",
+"say": "I didn't ask why. I just gave her my soup, and one of my mittens."
+},
+{
+"id": "told",
+"who": "n",
+"say": "And I told her, eat something. Tomorrow is better."
+},
+{
+"id": "her",
+"who": "n",
+"say": "It was her!"
+},
+{
+"id": "run",
+"who": "n",
+"say": "I ran to her door! I knocked. And it just opened."
+},
+{
+"id": "empty",
+"who": "n",
+"say": "Her whole room was empty."
+},
+{
+"id": "wall",
+"who": "n",
+"say": "Only one thing was left on the wall. My other mitten."
+},
+{
+"id": "note",
+"who": "n",
+"say": "And a note."
+},
+{
+"id": "g3",
+"who": "g",
+"say": "You were right. Tomorrow was better."
+},
+{
+"id": "g4",
+"who": "g",
+"say": "My train leaves at midnight."
+},
+{
+"id": "clock",
+"who": "n",
+"say": "I looked at the clock. It was eleven fifty."
+}
+]
