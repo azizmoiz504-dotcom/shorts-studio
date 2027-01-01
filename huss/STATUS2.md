@@ -1,3 +1,10 @@
+# OWNER'S DECISIONS (1 Jan 2027, 09:45, written by him in chat) - these replace the voice part below
+1. Voice 1, 2 and 3 are ALL REJECTED ("every voice is shit"). He wants only the ep2 narrator: ElevenLabs Liam (TX3LPaxmHKxFdv7VOQHJ). Do not design more VoxCPM2 voices, do not send more samples, do not upload wip-ep3-final (it has Voice 1). Never clone Liam with a free tool.
+2. Stories come in 3 PARTS (PT1, PT2, PT3) like CahBoo: every part ends on a cliffhanger so people watch the next one; PT3 closes the story. Start with "They Laughed At My 1 cm Power" PT2 and PT3 (PT1 is public), then ep3 and ep4 as first parts of their own series.
+VOICE STILL BLOCKED until he chooses how to get it: ElevenLabs free plan has 626 credits until 22 Jan and no commercial licence (a later upgrade does not cover older audio). Options told to him: Starter plan, recording his own voice, or Google Cloud voices (1M characters a month free, needs a card on file).
+Until then at night: only write PT2 and PT3 scripts, shots and cues (no voice, no full render), keep it short, then stop.
+Connector: the working one is "Elevenlabs MCP"; the second one, "ElevenLabs", answers "requires additional permissions". Do not ask him to reconnect while the first one works.
+
 # NOW (1 Jan 2027, 06:30): PENDING_VOICE_CHOICE. ep3 is finished but NOT uploaded; nothing is scheduled.
 The owner rejected the old free voice on 31 Dec. Three new designed voices were sent to him on 1 Jan (VOICE.md: Voice 1, 2, 3) together with the whole ep3 in Voice 1. ElevenLabs is still on the free plan (626 credits left); free-plan audio is non-commercial, so do not use it.
 Wait for his word. Do not upload ep3 before he approved a voice (here, in CLAUDE.md or in VOICE.md).

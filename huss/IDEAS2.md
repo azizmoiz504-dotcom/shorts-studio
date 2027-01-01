@@ -1,4 +1,5 @@
 # Ideas (style 2). Tick when done. Each has: rule / shame / secret / last line.
+OWNER (1 Jan 2027): every story is a series of 3 parts, each part ends on a cliffhanger. First: 1 cm Power PT2 and PT3.
 - [x] ep2 They Laughed At My 1 cm Power 😑 (scheduled 31 Dec 2026)
 - [ ] They Laughed At My 1 cm Power PT 2: the kingdom calls him because the moon is one centimeter too close every night, and somebody else is pulling it back.
 - [ ] (ep3, ready to render) They Laughed Because My Level Was 0: a number over every head; his is 0; no monster ever attacks him. / The counter only has three digits. "It's not zero. It started again."

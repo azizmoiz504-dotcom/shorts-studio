@@ -1,3 +1,5 @@
+# ALL THREE NEW VOICES REJECTED BY THE OWNER (1 Jan 2027). He wants only Liam, the ep2 narrator. See the top of STATUS2.md. Everything below is history.
+
 # THREE NEW VOICES, WAITING FOR THE OWNER'S CHOICE (1 Jan 2027). Do not upload a video before he picked one.
 The old calm voice ("seed 7, calm confident low-mid") was REJECTED by the owner on 31 Dec 2026: not crisp, no enthusiasm. Never use it again.
 All new ones are designed from text with VoxCPM2 (Apache-2.0), nobody is copied. Files: curl -o voices.tar https://raw.githubusercontent.com/azizmoiz504-dotcom/shorts-studio/wip-voices/voices_tar.mp4 ; tar xf voices.tar
