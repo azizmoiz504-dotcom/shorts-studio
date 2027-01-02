@@ -1,12 +1,17 @@
-# NOW (1 Jan 2027, 16:15)
-ep5 = "The Coldest Girl In College Lives Next Door PT 1": https://youtube.com/shorts/k39KCCk946s, SCHEDULED 1 Jan 2027 22:00 Dubai. Reviewed (reviews/ep5.md). No REVIEW PENDING.
-NEXT, night of 2 Jan 03:00-07:00: make ep6 = PT 2, plan in ep6/NOTES.md, public 2 Jan 22:00. Night of 3 Jan: PT 3, public 3 Jan 22:00. PT 1 promises "PART 2 TOMORROW", so PT 2 must not be late: if time gets short, make it shorter (55-60 s), never skip it.
-Time plan: 03:00 setup + voices, 03:40 script timing + places, 04:15 shots and looks, 05:00 render (2 workers, about 30 minutes for 70 s: these scenes render faster), 05:35 critics on the file, 05:50 repairs, only changed pieces again, 06:20 upload.
+# NOW (2 Jan 2027, 04:30)
+ep6 = "The Coldest Girl In College Lives Next Door" PT 2: https://youtube.com/shorts/J56UAW7kJRM, SCHEDULED 2 Jan 2027 22:00 Dubai. Reviewed and repaired before the upload (reviews/ep6.md). No REVIEW PENDING. Weakest part: 0:10-0:22 (two quiet scenes after each other).
+ep5 = PT 1: https://youtube.com/shorts/k39KCCk946s, public since 1 Jan 22:00.
+NEXT, night of 3 Jan 03:00-07:00: ep7 = PT 3, public 3 Jan 22:00 (PT 2 promises "PART 3 TOMORROW": never skip it). Script ep7/script.json is written, BOTH VOICES ARE ALREADY RECORDED:
+ curl -o t.tar https://raw.githubusercontent.com/azizmoiz504-dotcom/shorts-studio/wip-ep7/ep67_takes.mp4 (tar: n7.ogg narrator, g7.wav girl; all lines in script order). Steps that worked for ep6:
+ 1. n7.ogg -> wav, silenceremove=stop_periods=-1:stop_duration=0.3:stop_threshold=-42dB:stop_silence=0.24, tempo 1.12 in takes.json; gaps.json; python tts/assemble.py ep7 ; python3 tts/align.py ep7 (exact word times, new). If assemble.py crashes (the word finder loses itself), change the tempo a little or cut the take in two; cutting words out is best done in the finished voice.wav.
+ 2. shots.js: copy ep6/shots.js (head with young Theo and Ivy, mittens wear(), phone, note, suitcase, station, hug()); sets6.js: station() with train(x), bare(). The train windows are hidden behind the bench: look at it first. Sitting or standing people must be at z >= 4 in room(), the table fills z -1.3 to 3.3.
+ 3. Facts: ep6/NOTES.md. Last line of PT 3: "You're late." Apply the top 3 fixes of reviews/ep6.md.
+Time it really took: setup to first picture 20 minutes, render of 64 s 20 minutes with two workers, critics 3 minutes, second render 20 minutes, upload 10 minutes.
+Upload: 82 MB final.mp4 goes up without making it smaller. In the details page set title, description and schedule with focus() + document.execCommand('insertText') in javascript (clicks miss, the page is zoomed); time first, then date, read both again.
 VOICES APPROVED by the owner: Google AI Studio, Enzo + Kira (VOICE.md). Nothing else. Several ElevenLabs accounts: declined, never.
 He wants: the quality of ep2, no mistakes, people who look really different (cast3.js), girls speak with a girl's voice, 3 parts per story, storylines in the spirit of famous anime with our own people, scenes and twist.
-ep3 (Level 0) is finished only with a rejected voice: it can be recorded again with Enzo later, after this series. ep4 (chicken) also waits for Enzo.
-He allowed work in the daytime of 1 Jan only; the normal window stays 03:00-07:00.
-Schedule dialog of YouTube: after typing the time the DATE can jump (it became 10 Jan): set the time first, then the date (type "3 Jan 2027" in the date box, press Enter), read both again before pressing Schedule.
+After PT 3: new series with other people (not Theo/Ivy, not a "weak boy is strong" story). ep3 (Level 0) and ep4 (chicken) can be recorded with Enzo.
+Numbers of ep2 (48 hours: from 2 Jan 22:00) and ep5 (from 3 Jan 22:00) belong in RESULTS.md.
 
 # OWNER'S DECISIONS (1 Jan 2027, 09:45, written by him in chat) - these replace the voice part below
 1. Voice 1, 2 and 3 are ALL REJECTED ("every voice is shit"). He wants only the ep2 narrator: ElevenLabs Liam (TX3LPaxmHKxFdv7VOQHJ). Do not design more VoxCPM2 voices, do not send more samples, do not upload wip-ep3-final (it has Voice 1). Never clone Liam with a free tool.

@@ -1,5 +1,5 @@
 # LESSONS (at most 15 short rules; each marked "tested by viewers" or "critic opinion")
-Nothing is tested by viewers yet: ep2 is public since 31 Dec 2026 22:00 (after 5 hours: 1.2k views, 60.8% stayed; too early for a rule).
+Nothing is a rule yet (2 Jan 2027): ep2 after 29 hours 64.4% stayed, 66% watched; ep5 PT 1 after 5.5 hours 52.7% stayed. One clue: ep2's loud shame holds more people in the first 2 s than ep5's calm corridor.
 1. Second 0 shows the title joke without sound: the shame, the laughing, the hero's face, inside 2 s. The world rule comes after it. (critic opinion, ep2 and ep3: hook score went from 4-5 to 8)
 2. "They laughed at my ___" titles win: CahBoo 4.4M, 1.2M, 756K; its "What If" and "How To" got a few thousand. (seen on another channel)
 3. Order after the hook: rule, worst result, humiliation, secret, public test, NOTHING happens, reveal, silence, chilling last line. (seen on another channel)
@@ -7,11 +7,11 @@ Nothing is tested by viewers yet: ep2 is public since 31 Dec 2026 22:00 (after 5
 5. At most 15 s between the shame and the public test. (critic opinion, ep2)
 6. The biggest hit is louder than the voice, has bass, 0.3 s of no music before it and no word on top. (critic opinion, ep2)
 7. The main action gets 1.2 s, a low, close camera and a free contact point, exactly on its word; nobody's back in front, both people whole in the frame. (critic opinion, ep2 and ep3)
-8. The last picture must tell the twist alone, big in the frame. (critic opinion, ep2)
+8. One object carries the twist without words (ruler, recipe book, red mitten) and hangs in the first wide shot already; the picture never shows what the voice says nobody saw. (critic opinion, ep2, ep6)
 9. Effects, steam and captions never cover a face or a text that must be read; stone breaks into sharp chips, not round blobs. (critic opinion, ep2)
 10. One extreme low or over-shoulder angle per scene, not only front-on medium shots. (critic opinion, ep2)
-11. Keep: a small running object gag (the ruler) and a calm hero against big reactions. (critic opinion, ep2)
+11. Keep: a calm hero against big reactions; a cliffhanger with a deadline on a clock (11:50, 11:51). (critic opinion, ep2, ep6)
 12. The owner rejected toy-looking figures, flat cartoons, the Kokoro voice, forced jokes, confusing stories. He loved the ep2 look. (owner)
-13. Cut a line if the picture already said it; never the same reaction gag twice. (critic opinion, ep3)
+13. Cut a line if the picture already said it; never the same reaction or the same "she ignores him" beat twice; the weak spot is 0:10-0:25. (critic opinion, ep3, ep5, ep6)
 14. Whoever explains the twist is seen in the first 15 s. Last shot = one big face that changes on the last word; never end on silence. (critic opinion, ep3 and ep5)
 15. The voice must be crisp and enthusiastic; the owner chooses it before a new one is used. Run the critics on the file BEFORE the upload, so faults can be repaired. (owner / own experience, ep3)
